@@ -7,13 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Zoogo CompuStep" />
-  <meta name="description" content="ZOOGO COMPUSTEP — Interactive Computer Science & Microsoft Office Digital Textbook by MARCUS KONTEH." />
-  <meta property="og:title" content="ZOOGO COMPUSTEP — Digital Textbook by MARCUS KONTEH" />
-  <meta property="og:description" content="Master Computer Origins, Generations, Hardware, Storage up to Saganbyte, Keyboard Shortcuts, and Microsoft Office with Read Aloud & Certification." />
-  <meta property="og:type" content="website" />
-  <title>ZOOGO COMPUSTEP | Written & Created by MARCUS KONTEH</title>
+  <meta name="description" content="ZOOGO COMPUSTEP — 20-Chapter Interactive Computer Science & Microsoft Office Digital Textbook by MARCUS KONTEH." />
+  <title>ZOOGO COMPUSTEP | Written &amp; Created by MARCUS KONTEH</title>
 
-  <!-- Custom Gold & White Z Favicon -->
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3D97E'/%3E%3Cstop offset='50%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%239A7414'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='%23FFFFFF' fill-opacity='0.14' stroke='%23FFFFFF' stroke-width='3'/%3E%3Ctext x='64' y='88' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='76' fill='%231A1A1A'%3EZ%3C/text%3E%3C/svg%3E" />
 
   <style>
@@ -27,7 +23,7 @@
       --gold-soft: rgba(212, 175, 55, 0.14);
       --ink-main: #1A1A1A;
       --ink-muted: #524E44;
-      --border-gold: rgba(212, 175, 55, 0.42);
+      --border-gold: rgba(212, 175, 55, 0.45);
       --shadow-card: 0 8px 24px rgba(154, 116, 20, 0.08);
       --reader-size: 16.5px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -48,7 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Animated Intro Splash */
     #intro-splash {
       position: fixed;
       inset: 0;
@@ -93,7 +88,6 @@
       font-size: 56px;
       font-weight: 800;
       color: #9A7414;
-      letter-spacing: -1px;
     }
 
     @keyframes pulseShield {
@@ -138,7 +132,6 @@
       to { width: 100%; }
     }
 
-    /* Sticky Top Header */
     header.topbar {
       position: sticky;
       top: 0;
@@ -230,9 +223,8 @@
       box-shadow: 0 3px 10px rgba(154, 116, 20, 0.25);
     }
 
-    /* Main Container */
     main.app-shell {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 14px 14px calc(92px + var(--safe-bottom));
     }
@@ -251,7 +243,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Banners */
     .gold-card {
       background: var(--bg-page);
       border: 1.5px solid var(--border-gold);
@@ -291,7 +282,23 @@
       color: #FFFFFF;
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+    }
+
+    .btn-secondary {
+      background: var(--bg-ivory);
+      color: #7D5B08;
+      border: 1.5px solid var(--gold-main);
+      border-radius: 12px;
+      padding: 10px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -302,23 +309,6 @@
       min-height: 44px;
     }
 
-    .btn-secondary {
-      background: var(--bg-ivory);
-      color: #7D5B08;
-      border: 1.5px solid var(--gold-main);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 42px;
-    }
-
-    /* Search Input */
     .search-box {
       width: 100%;
       padding: 12px 14px;
@@ -336,7 +326,17 @@
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
     }
 
-    /* Chapter Cards */
+    .chapter-select {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #D4AF37;
+      background: #FAF7F0;
+      color: #5C4102;
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 210px;
+    }
+
     .chapter-card {
       background: #FFFFFF;
       border: 1.5px solid var(--border-gold);
@@ -345,7 +345,7 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow-card);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .chapter-card:active {
@@ -387,7 +387,6 @@
       color: #8A6508;
     }
 
-    /* Book Reader View */
     .reader-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -407,6 +406,9 @@
       border-radius: 14px;
       padding: 10px 12px;
       margin-bottom: 14px;
+    }
+
+    .tts-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -438,6 +440,13 @@
       color: #FFFFFF;
     }
 
+    .tts-status {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6B500B;
+    }
+
     .book-paper {
       background: #FFFFFF;
       border: 1.5px solid var(--border-gold);
@@ -446,7 +455,7 @@
       box-shadow: var(--shadow-card);
       font-family: Georgia, "Times New Roman", serif;
       font-size: var(--reader-size);
-      line-height: 1.8;
+      line-height: 1.85;
       color: #1A1A1A;
     }
 
@@ -471,10 +480,30 @@
       margin: 0 0 16px;
     }
 
-    .book-paper h3 {
-      font-size: 18px;
-      color: #8A6508;
-      margin: 20px 0 8px;
+    .lab-box {
+      background: #FAF7F0;
+      border: 1.5px solid #D4AF37;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin: 16px 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .lab-box h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: #7D5B08;
+    }
+
+    .lab-box ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .lab-box li {
+      margin-bottom: 8px;
     }
 
     .takeaway-box {
@@ -485,7 +514,7 @@
       margin-top: 18px;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14.5px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .data-table {
@@ -517,26 +546,27 @@
       margin-top: 16px;
     }
 
-    /* Interactive Keyboard */
     .kb-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
       margin-top: 12px;
     }
 
     .keycap {
       background: linear-gradient(180deg, #FFFFFF 0%, #F5EFE0 100%);
-      border: 1.5px solid #D4AF37;
-      border-bottom-width: 4px;
-      border-radius: 10px;
-      padding: 10px 6px;
+      border: 2px solid #D4AF37;
+      border-bottom-width: 5px;
+      border-radius: 12px;
+      padding: 13px 8px;
       text-align: center;
-      font-family: monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 15.5px;
       color: #1A1A1A;
       cursor: pointer;
+      min-height: 50px;
+      box-shadow: 0 3px 8px rgba(154, 116, 20, 0.12);
     }
 
     .keycap:active {
@@ -544,12 +574,11 @@
       border-bottom-width: 2px;
     }
 
-    /* Shortcuts & Drill */
     .chip-row {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding-bottom: 8px;
       margin-bottom: 12px;
     }
 
@@ -558,8 +587,8 @@
       border: 1.5px solid var(--border-gold);
       color: #6B500B;
       border-radius: 99px;
-      padding: 7px 13px;
-      font-size: 12.5px;
+      padding: 8px 14px;
+      font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -573,30 +602,44 @@
 
     .shortcut-item {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #E5D6AA;
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(154, 116, 20, 0.05);
+      cursor: pointer;
+    }
+
+    .shortcut-item:active {
+      background: #FAF7F0;
+    }
+
+    .shortcut-top-row {
+      width: 100%;
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: #FFFFFF;
-      border: 1px solid #EAE0C5;
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .kbd-badge {
-      background: #FAF7F0;
-      border: 1.5px solid #D4AF37;
-      border-bottom-width: 3px;
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-family: monospace;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #7D5B08;
-      white-space: nowrap;
+      display: inline-block;
+      background: linear-gradient(180deg, #FFFDF8 0%, #F5EBD0 100%);
+      border: 2px solid #C89E28;
+      border-bottom-width: 4px;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #5C4102;
     }
 
-    /* AI Tutor Chat */
     .chat-box {
       background: #FFFFFF;
       border: 1.5px solid var(--border-gold);
@@ -628,7 +671,6 @@
       font-weight: 600;
     }
 
-    /* Exam & Certificate */
     .option-btn {
       width: 100%;
       text-align: left;
@@ -658,7 +700,6 @@
       margin-top: 14px;
     }
 
-    /* Bottom Thumb Navigation Bar (100% Unobstructed on GitHub Pages) */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -700,7 +741,6 @@
       line-height: 1;
     }
 
-    /* Modal for Install Instructions */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -723,7 +763,6 @@
       max-width: 440px;
       width: 100%;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     }
 
     @media print {
@@ -735,7 +774,6 @@
 </head>
 <body>
 
-  <!-- Animated ZOOGO COMPUSTEP Intro Splash -->
   <div id="intro-splash" role="dialog" aria-label="Welcome to Zoogo CompuStep">
     <div class="shield-emblem">
       <div class="shield-inner">Z</div>
@@ -745,7 +783,6 @@
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
   </div>
 
-  <!-- Top App Bar -->
   <header class="topbar">
     <div class="brand-cluster">
       <div class="brand-badge">Z</div>
@@ -761,16 +798,13 @@
   </header>
 
   <main class="app-shell">
-
-    <!-- ==================== VIEW 1: TEXTBOOK HOME & READER ==================== -->
+    <!-- ==================== VIEW 1: 20-CHAPTER TEXTBOOK ==================== -->
     <section id="view-textbook" class="view-section active">
-
-      <!-- Table of Contents Sub-view -->
       <div id="toc-container">
         <div class="resume-banner" id="resume-card">
           <div>
             <h2 id="resume-title">📖 Continue Chapter 1 — Page 1</h2>
-            <p id="resume-sub">Pick up right where you left off in your digital textbook.</p>
+            <p id="resume-sub">Pick up right where you left off in your 20-chapter digital textbook.</p>
           </div>
           <button class="btn-primary" onclick="resumeReading()">Resume Reading →</button>
         </div>
@@ -779,7 +813,7 @@
           type="search"
           id="book-search"
           class="search-box"
-          placeholder="🔍 Search across all 8 chapters (e.g., Saganbyte, Excel, Transistor, ENIAC)..."
+          placeholder="🔍 Search all 20 chapters (e.g., 1946, Saganbyte, Excel, Word Lab, OneNote)..."
           oninput="searchBook(this.value)"
         />
         <div id="book-search-results"></div>
@@ -791,15 +825,15 @@
             © 2026 ZOOGO COMPUSTEP • Written, Designed &amp; Created Exclusively by MARCUS KONTEH
           </p>
           <p style="margin:4px 0 0; font-size:12px; color:#524E44;">
-            Works Offline • Read Aloud Enabled • Built for Students Worldwide
+            20 Complete Chapters • Word &amp; Excel Labs • Read Aloud Enabled • 60-Question Exam Bank
           </p>
         </div>
       </div>
 
-      <!-- Book Page Reader Sub-view -->
       <div id="reader-container" style="display:none;">
         <div class="reader-toolbar">
           <button class="btn-secondary" onclick="closeReader()">← Chapters</button>
+          <select id="quick-chapter-select" class="chapter-select" aria-label="Jump to chapter" onchange="openChapter(Number(this.value), 0)"></select>
           <div style="display:flex; gap:6px; align-items:center;">
             <button class="tts-btn" onclick="changeFontSize(-1)" aria-label="Decrease text size">A-</button>
             <button class="tts-btn" onclick="changeFontSize(1)" aria-label="Increase text size">A+</button>
@@ -807,16 +841,19 @@
           </div>
         </div>
 
-        <!-- Smartphone Read Aloud Audio Bar -->
         <div class="tts-bar">
-          <div style="font-size:13px; font-weight:800; color:#7D5B08;">
-            🔊 Read Aloud Audio Tutor
+          <div class="tts-top">
+            <div style="font-size:13px; font-weight:800; color:#7D5B08;">
+              🔊 Read Aloud Audio Tutor
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" id="tts-play-btn" onclick="toggleReadAloud()">▶ Listen</button>
+              <button class="tts-btn" onclick="stopReadAloud()">⏹ Stop</button>
+              <button class="tts-btn" id="tts-speed-btn" onclick="cycleSpeechRate()">1.0x</button>
+              <button class="tts-btn" id="tts-voice-btn" onclick="cycleSpeechVoice()">🗣 Voice</button>
+            </div>
           </div>
-          <div class="tts-controls">
-            <button class="tts-btn" id="tts-play-btn" onclick="toggleReadAloud()">▶ Listen</button>
-            <button class="tts-btn" onclick="stopReadAloud()">⏹ Stop</button>
-            <button class="tts-btn" id="tts-speed-btn" onclick="cycleSpeechRate()">1.0x</button>
-          </div>
+          <div class="tts-status" id="tts-status">Tap "Listen" to read this page aloud (make sure device volume is up).</div>
         </div>
 
         <article class="book-paper" id="book-page-content"></article>
@@ -828,47 +865,55 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: SHORTCUT VAULT & TOUCH DRILL ==================== -->
+    <!-- ==================== VIEW 2: COMPLETE COMPUTER SHORTCUT VAULT ==================== -->
     <section id="view-shortcuts" class="view-section">
       <div class="gold-card">
-        <h2 style="margin:0 0 4px; font-family:Georgia,serif;">⌨️ Master Shortcut Vault &amp; Drill</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+          <h2 style="margin:0; font-family:Georgia,serif;">⌨️ Complete Computer Shortcut Vault</h2>
+          <span id="shortcut-count-badge" style="background:#F4EBD0; color:#7D5B08; font-size:12px; font-weight:800; padding:4px 10px; border-radius:99px;">Shortcuts</span>
+        </div>
         <p style="margin:0 0 12px; font-size:13.5px; color:var(--ink-muted);">
-          Tap any shortcut to copy it, or test your reflexes with the Touchscreen Keycap Challenge.
+          Large, easy-to-read keycaps for every major computer task. Tap any card to copy the shortcut.
         </p>
 
-        <!-- Interactive Mobile Shortcut Reflex Drill -->
         <div style="background:#FAF7F0; border:1.5px solid #D4AF37; border-radius:14px; padding:14px; margin-bottom:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span style="font-size:12px; font-weight:800; color:#9A7414; text-transform:uppercase;">⚡ Tap-to-Build Shortcut Challenge</span>
             <span id="drill-score" style="font-size:12px; font-weight:800; color:#1A1A1A;">Streak: 0</span>
           </div>
-          <p id="drill-prompt" style="margin:0 0 8px; font-size:15px; font-weight:700;">Task: Copy selected text or files</p>
-          <div id="drill-built" style="min-height:34px; background:#FFFFFF; border:1px dashed #D4AF37; border-radius:10px; padding:6px 10px; font-family:monospace; font-weight:800; color:#8A6508; margin-bottom:10px;">
+          <p id="drill-prompt" style="margin:0 0 8px; font-size:15.5px; font-weight:700;">Task: Copy selected text or files</p>
+          <div id="drill-built" style="min-height:42px; background:#FFFFFF; border:1.5px dashed #D4AF37; border-radius:10px; padding:8px 12px; font-family:monospace; font-size:16px; font-weight:900; color:#6B4E06; margin-bottom:10px;">
             Tap keys below...
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:7px; margin-bottom:10px;">
             <button class="keycap" onclick="addDrillKey('Ctrl')">Ctrl</button>
             <button class="keycap" onclick="addDrillKey('Shift')">Shift</button>
             <button class="keycap" onclick="addDrillKey('Alt')">Alt</button>
+            <button class="keycap" onclick="addDrillKey('Win')">Win</button>
             <button class="keycap" onclick="addDrillKey('C')">C</button>
             <button class="keycap" onclick="addDrillKey('V')">V</button>
+            <button class="keycap" onclick="addDrillKey('X')">X</button>
             <button class="keycap" onclick="addDrillKey('Z')">Z</button>
             <button class="keycap" onclick="addDrillKey('S')">S</button>
+            <button class="keycap" onclick="addDrillKey('A')">A</button>
             <button class="keycap" onclick="addDrillKey('B')">B</button>
             <button class="keycap" onclick="addDrillKey('F')">F</button>
-            <button class="keycap" onclick="addDrillKey('A')">A</button>
+            <button class="keycap" onclick="addDrillKey('P')">P</button>
+            <button class="keycap" onclick="addDrillKey('N')">N</button>
+            <button class="keycap" onclick="addDrillKey('D')">D</button>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn-secondary" style="flex:1;" onclick="clearDrillKeys()">Clear</button>
             <button class="btn-primary" style="flex:2;" onclick="checkDrillAnswer()">Check Shortcut ✓</button>
           </div>
-          <p id="drill-feedback" style="margin:8px 0 0; font-size:13px; font-weight:700;"></p>
+          <p id="drill-feedback" style="margin:8px 0 0; font-size:13.5px; font-weight:700;"></p>
         </div>
 
         <input
           type="search"
+          id="shortcut-search-input"
           class="search-box"
-          placeholder="🔍 Filter shortcuts (e.g., Word, Excel, Save, Undo, PowerPoint)..."
+          placeholder="🔍 Search shortcuts (e.g., Screenshot, Lock, Rename, Excel, Word, Print)..."
           oninput="filterShortcuts(this.value)"
         />
         <div class="chip-row" id="shortcut-cats"></div>
@@ -881,59 +926,50 @@
       <div class="gold-card">
         <h2 style="margin:0 0 4px; font-family:Georgia,serif;">🤖 Zoogo AI Textbook Tutor</h2>
         <p style="margin:0 0 12px; font-size:13.5px; color:var(--ink-muted);">
-          Ask any question about Computers, RAM vs. ROM, Saganbyte, ENIAC, or Microsoft Office—explained simply!
+          Ask any question about Computers, RAM vs. ROM, Saganbyte, Generations, or the Microsoft Office Suite!
         </p>
 
         <div class="chip-row">
           <button class="filter-chip" onclick="askPreset('Explain RAM vs ROM simply')">RAM vs ROM?</button>
           <button class="filter-chip" onclick="askPreset('What is a Saganbyte?')">What is Saganbyte?</button>
           <button class="filter-chip" onclick="askPreset('Explain the 5 generations of computers')">5 Generations</button>
-          <button class="filter-chip" onclick="askPreset('How do Excel formulas work?')">Excel Formulas</button>
+          <button class="filter-chip" onclick="askPreset('Tell me about all Microsoft Office apps')">Microsoft Suite</button>
         </div>
 
         <div class="chat-box" id="tutor-chat">
           <div class="msg ai">
-            <strong>Zoogo AI Tutor:</strong> Welcome! I am your personal study assistant inside <strong>ZOOGO COMPUSTEP</strong> (created by <strong>MARCUS KONTEH</strong>). Tap a quick topic above or type any computer question below!
+            <strong>Zoogo AI Tutor:</strong> Welcome! I am your study assistant inside <strong>ZOOGO COMPUSTEP</strong> (created by <strong>MARCUS KONTEH</strong>). Tap a topic above or ask any computer question below!
           </div>
         </div>
 
         <div style="display:flex; gap:8px;">
-          <input type="text" id="tutor-input" class="search-box" style="margin:0;" placeholder="Ask a computer question..." onkeydown="if(event.key==='Enter') sendTutorQuestion()" />
+          <input type="text" id="tutor-input" class="search-box" style="margin:0;" placeholder="Ask a computer or Microsoft Office question..." onkeydown="if(event.key==='Enter') sendTutorQuestion()" />
           <button class="btn-primary" onclick="sendTutorQuestion()">Ask</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: CERTIFICATION EXAM & STUDENT TRACKER ==================== -->
+    <!-- ==================== VIEW 4: 60-QUESTION CERTIFICATION EXAM ==================== -->
     <section id="view-exam" class="view-section">
       <div class="gold-card">
-        <h2 style="margin:0 0 4px; font-family:Georgia,serif;">🎓 Official Certification Exam</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
+          <h2 style="margin:0; font-family:Georgia,serif;">🎓 Official 60-Question Certification Exam</h2>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span id="exam-progress-pill" style="background:#F4EBD0; color:#7D5B08; font-size:12px; font-weight:800; padding:5px 10px; border-radius:99px;">0 / 60 Answered</span>
+            <button class="tts-btn" onclick="shuffleExamQuestions()">🔀 Shuffle</button>
+          </div>
+        </div>
         <p style="margin:0 0 12px; font-size:13.5px; color:var(--ink-muted);">
-          Score 70% or higher to earn your official <strong>ZOOGO COMPUSTEP</strong> certificate signed by <strong>MARCUS KONTEH</strong>.
+          Score <strong>70% (42/60)</strong> or higher to earn your official <strong>ZOOGO COMPUSTEP</strong> certificate signed by <strong>MARCUS KONTEH</strong>.
         </p>
 
         <input type="text" id="student-name-input" class="search-box" placeholder="Enter your full name for your Certificate..." />
         <div id="exam-area"></div>
         <div id="exam-result-area"></div>
       </div>
-
-      <!-- Student Join & Community Counter -->
-      <div class="gold-card" style="background:#FAF7F0;">
-        <h3 style="margin:0 0 6px; font-family:Georgia,serif;">🌍 Student Study Log</h3>
-        <p style="margin:0 0 10px; font-size:13px; color:var(--ink-muted);">
-          Register your study session on this device to track your XP and chapter completion milestones.
-        </p>
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <input type="text" id="join-name-input" class="search-box" style="margin:0;" placeholder="Your name or school..." />
-          <button class="btn-primary" onclick="logStudentJoin()">Check In</button>
-        </div>
-        <div id="student-log-list" style="font-size:13px; color:#524E44;"></div>
-      </div>
     </section>
-
   </main>
 
-  <!-- Thumb-Friendly Bottom Navigation (Zero Overlays) -->
   <nav class="bottom-nav" aria-label="Main Navigation">
     <button class="nav-item active" id="nav-textbook" onclick="switchTab('textbook')">
       <span class="nav-icon">📖</span>
@@ -949,28 +985,27 @@
     </button>
     <button class="nav-item" id="nav-exam" onclick="switchTab('exam')">
       <span class="nav-icon">🎓</span>
-      <span>Exam</span>
+      <span>Exam (60)</span>
     </button>
   </nav>
 
-  <!-- Install App Guide Modal -->
   <div class="modal-backdrop" id="install-modal" onclick="if(event.target===this) closeInstallModal()">
     <div class="modal-card">
       <h3 style="margin:0 0 8px; font-family:Georgia,serif; color:#1A1A1A;">📲 Install ZOOGO COMPUSTEP</h3>
       <p style="margin:0 0 12px; font-size:14px; color:#524E44;">
-        Add <strong>ZOOGO COMPUSTEP</strong> to your phone or Chromebook home screen so it opens full-screen like a real app and works offline:
+        Add <strong>ZOOGO COMPUSTEP</strong> to your phone or Chromebook home screen so it opens full-screen and works offline:
       </p>
       <ul style="margin:0 0 14px; padding-left:18px; font-size:13.5px; color:#1A1A1A; line-height:1.6;">
-        <li><strong>Android (Chrome):</strong> Tap the <strong>⋮ menu</strong> at the top-right and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
-        <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon (□↑)</strong> at the bottom and tap <strong>Add to Home Screen</strong>.</li>
-        <li><strong>Chromebook:</strong> Click the <strong>Install icon</strong> inside the right side of the Chrome address bar.</li>
+        <li><strong>Android (Chrome):</strong> Tap the <strong>⋮ menu</strong> at top-right → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap <strong>Share (□↑)</strong> → <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Chromebook:</strong> Click the <strong>Install icon</strong> in the right side of Chrome's address bar.</li>
       </ul>
       <button class="btn-primary" style="width:100%;" onclick="closeInstallModal()">Got It!</button>
     </div>
   </div>
 
   <script>
-    /* ==================== 1. PWA MANIFEST & OFFLINE SERVICE WORKER ==================== */
+    /* ==================== 1. PWA & OFFLINE SUPPORT ==================== */
     (function setupPWA() {
       const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#F3D97E'/><stop offset='50%' stop-color='#D4AF37'/><stop offset='100%' stop-color='#9A7414'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/><rect x='28' y='28' width='456' height='456' rx='88' fill='#FFFFFF' fill-opacity='0.18' stroke='#FFFFFF' stroke-width='10'/><text x='256' y='345' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='300' fill='#1A1A1A'>Z</text></svg>`;
       const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
@@ -978,7 +1013,7 @@
       const manifest = {
         name: "ZOOGO COMPUSTEP — By MARCUS KONTEH",
         short_name: "Zoogo CompuStep",
-        description: "Interactive Digital Textbook for Computer Science & Microsoft Office by MARCUS KONTEH.",
+        description: "20-Chapter Interactive Digital Textbook for Computer Science & Microsoft Office by MARCUS KONTEH.",
         start_url: "./",
         display: "standalone",
         background_color: "#FAF7F0",
@@ -994,10 +1029,9 @@
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // Register lightweight inline service worker for offline caching when hosted on HTTPS (GitHub Pages)
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = 'zoogo-compustep-v1';
+          const CACHE_NAME = 'zoogo-compustep-full-v1';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -1035,265 +1069,523 @@
       document.getElementById("install-modal").classList.remove("open");
     }
 
-    /* ==================== 2. COMPREHENSIVE 8-CHAPTER TEXTBOOK DATA ==================== */
+    /* ==================== 2. 20-CHAPTER TEXTBOOK CURRICULUM + LABS ==================== */
     const TEXTBOOK = [
       {
         id: 1,
         icon: "📘",
-        xp: 150,
-        title: "Chapter 1: Introduction to Computers & How They Work",
-        desc: "Understanding what a computer really is, the IPOS cycle, Data vs. Information, and modern capabilities.",
+        xp: 120,
+        title: "Chapter 1: What Is a Computer? Easy Guide for Beginners",
+        desc: "Learn how a computer works in plain language, the IPOS cycle, Data vs. Information, and GIGO.",
         pages: [
           {
-            title: "1.1 What Is a Computer? A Complete Foundation",
+            title: "1.1 How a Computer Thinks & Works Step by Step",
             paragraphs: [
-              "A computer is an advanced electronic machine designed to accept raw facts (called data), process those facts according to a set of step-by-step instructions (called a program or software), produce meaningful results (called information), and store those results for future use. Unlike a simple calculator that only performs one arithmetic operation at a time, a computer is programmable—meaning the exact same physical machine can write a book, edit a photograph, calculate company budgets, or run an educational web application.",
-              "Every modern computer operates through four continuous stages known as the IPOS Cycle: Input, Processing, Output, and Storage. During Input, you provide instructions or raw data using devices like a keyboard, touchscreen, microphone, or camera. During Processing, the Central Processing Unit (CPU) performs millions or billions of logical and mathematical calculations every second to transform that input.",
-              "Next, during Output, the computer presents the finished work to you through a monitor screen, speakers, or printer. Finally, during Storage, the computer saves your files onto internal solid-state drives or cloud memory so they remain safe even after the power is turned off."
+              "Think of a computer like a super-fast, obedient helper that follows exact instructions. On its own, a computer does not guess or feel tired—it takes raw items you give it, follows rules written by people, produces a helpful result, and saves it so you can come back to it later.",
+              "Every computer follows four easy steps called the IPOS Cycle: Input, Processing, Output, and Storage. Imagine you want to find the total of three test scores: 80, 90, and 85. Typing those numbers on a keyboard is Input. The brain of the computer (the CPU) adding them up is Processing. Seeing 'Total: 255' on your screen is Output. Saving that score sheet onto your drive is Storage.",
+              "A simple pocket calculator can only do basic math, while a computer is programmable. That means the same computer can write a story, play music, run school lessons, manage hospital records, or help build websites just by opening a different program."
             ],
-            takeaway: "Key Exam Takeaway: IPOS stands for Input → Processing → Output → Storage. Without software instructions, computer hardware cannot perform useful tasks on its own."
+            takeaway: "Easy Takeaway: IPOS = Input → Processing → Output → Storage. A computer is programmable, meaning it can run many different programs."
           },
           {
-            title: "1.2 Data vs. Information & Why Computers Matter",
+            title: "1.2 Data vs. Information & Why Computers Are So Useful",
             paragraphs: [
-              "Students often confuse 'data' and 'information,' yet understanding the difference is essential in computer science. Data consists of raw, unorganized numbers, letters, symbols, or measurements that carry little meaning by themselves—for example, the isolated numbers '88, 92, 79, 95.' Information is what you get after the computer organizes, calculates, and gives context to that data—for example, 'Marcus Konteh achieved an average exam score of 88.5%, earning a Distinction.'",
-              "Computers have transformed every profession because of five major strengths: Speed (executing billions of instructions per second), Accuracy (producing error-free results when given accurate input), Diligence (working for hours without fatigue or loss of concentration), Versatility (switching effortlessly between education, medicine, engineering, and entertainment), and massive Storage Capacity.",
-              "At the same time, a good computer scientist remembers the principle of GIGO—Garbage In, Garbage Out. A computer has no common sense of its own; if a human enters incorrect formulas or wrong figures, the computer will faithfully process them into wrong answers."
+              "In everyday life people say 'data' and 'information' as if they mean the same thing, but in computer study they have clear roles. Data is raw, unorganized facts that have not been sorted yet—for example, a messy list of numbers like '12, 15, 11, 14' or ungrouped names. Information is data that has been organized and given meaning—for example, 'Average goals scored per match: 13.'",
+              "Why do schools, banks, shops, and offices rely on computers every day? First, Speed: computers finish millions of steps in the blink of an eye. Second, Accuracy: when given the right instructions and right numbers, they do not make careless arithmetic slips. Third, Diligence: a computer does not get sleepy, bored, or distracted after working for hours.",
+              "However, remember GIGO: Garbage In, Garbage Out. If you type wrong numbers or a broken formula into a computer, it will give you a wrong result just as fast. Good computer users always double-check their input."
             ],
-            takeaway: "Key Exam Takeaway: Data is raw input; Information is processed, meaningful output. GIGO means Garbage In, Garbage Out."
+            takeaway: "Easy Takeaway: Data = raw facts; Information = processed, useful meaning. GIGO = Garbage In, Garbage Out."
           }
         ]
       },
       {
         id: 2,
         icon: "🏛️",
-        xp: 160,
-        title: "Chapter 2: The Complete Origin & History of Computing",
-        desc: "From the Ancient Abacus and Pascaline to Charles Babbage, Ada Lovelace, Herman Hollerith, Turing & ENIAC.",
+        xp: 120,
+        title: "Chapter 2: History of Computers — From Beads to Modern Machines",
+        desc: "How humans moved from counting beads and brass gears to Charles Babbage, Ada Lovelace, and early electronic computers.",
         pages: [
           {
-            title: "2.1 Early Mechanical Calculators: Abacus to Pascaline",
+            title: "2.1 Counting Tools Before Electricity: Abacus to Pascaline",
             paragraphs: [
-              "Long before electricity existed, merchants, astronomers, and builders needed reliable tools to count large numbers. Around 2400 BCE, the Abacus emerged in ancient Mesopotamia and China as the world's first manual calculating device. By sliding wooden beads along rods representing units, tens, and hundreds, skilled operators could add, subtract, multiply, and divide rapidly.",
-              "In 1617, Scottish mathematician John Napier invented Napier's Bones—a set of numbered ivory rods that simplified multiplication and division. Twenty-five years later, in 1642, nineteen-year-old French mathematician Blaise Pascal built the Pascaline to help his father calculate taxes. Using interlocking brass gears, the Pascaline automatically carried digits from one column to the next, making it the first true mechanical adding machine.",
-              "In 1673, German philosopher Gottfried Wilhelm von Leibniz improved upon Pascal's design with the Stepped Reckoner, a mechanical calculator capable of performing all four basic arithmetic operations automatically."
+              "Thousands of years ago, before electricity or screens existed, people still needed fast ways to count goods, measure land, and track time. Around 2400 BCE, people used the Abacus—a frame with beads sliding on rods. Once a person practiced with an abacus, they could add and subtract large numbers very quickly.",
+              "In 1617, John Napier made numbered rods called Napier's Bones to make multiplying and dividing easier. Then in 1642, a young French thinker named Blaise Pascal built the Pascaline, a mechanical adding machine with interlocking gears. When one wheel passed 9, it automatically pushed the next wheel forward—just like carrying a number in addition.",
+              "Later in 1673, Gottfried Wilhelm von Leibniz created the Stepped Reckoner, a mechanical calculator that could handle addition, subtraction, multiplication, and division."
             ],
-            takeaway: "Key Exam Takeaway: The Abacus was the earliest manual counting frame, while Blaise Pascal's Pascaline (1642) pioneered gear-driven mechanical addition."
+            takeaway: "Easy Takeaway: The Abacus used sliding beads for counting, and Pascal's Pascaline (1642) used gears for mechanical addition."
           },
           {
-            title: "2.2 Charles Babbage, Ada Lovelace & The Birth of Programming",
+            title: "2.2 Charles Babbage, Ada Lovelace & Early Computing Milestones",
             paragraphs: [
-              "In the 1820s and 1830s, English mathematician and inventor Charles Babbage designed two revolutionary machines that laid the blueprint for every modern computer. First came the Difference Engine, built to automatically compute mathematical tables without human error. Soon after, Babbage conceived the Analytical Engine—a general-purpose mechanical computer featuring an 'Arithmetic Mill' (today's CPU), a 'Store' (today's Memory), and punched cards for input. Because of this architecture, Charles Babbage is honored worldwide as the Father of the Computer.",
-              "Working closely with Babbage was Augusta Ada King, Countess of Lovelace. While translating a paper on the Analytical Engine in 1843, Ada wrote detailed notes containing the world's first step-by-step algorithm designed to be carried out by a machine—making Ada Lovelace the world's first computer programmer. She also predicted that future computers would go beyond numbers to compose music and create graphics.",
-              "Later, in 1890, Herman Hollerith invented an electromechanical punched-card tabulating machine that completed the U.S. Census in months instead of years, founding the company that later became IBM. In 1936, Alan Turing introduced the theoretical Turing Machine, and in 1945, John Mauchly and J. Presper Eckert completed ENIAC—the first large-scale electronic general-purpose digital computer."
+              "In the 1800s, English inventor Charles Babbage designed the Difference Engine to calculate math tables cleanly, and then planned the Analytical Engine. His Analytical Engine had parts that match modern computers: a place to do math, a place to store numbers, and punched cards for instructions. Because of this grand design, Charles Babbage is known as the Father of the Computer.",
+              "In 1843, Ada Lovelace wrote detailed notes on the Analytical Engine, including step-by-step instructions for a machine to calculate numbers. Because of this, she is recognized as the world's first computer programmer, and she rightly foresaw that machines could one day work with music, art, and symbols beyond plain numbers.",
+              "In 1890, Herman Hollerith used punched cards to speed up census counting, and in 1936 Alan Turing described the idea of a universal computing machine—setting the stage for electronic digital computers."
             ],
-            takeaway: "Key Exam Takeaway: Charles Babbage is the Father of the Computer; Ada Lovelace is the world's first programmer; ENIAC (1945) launched electronic digital computing."
+            takeaway: "Easy Takeaway: Charles Babbage = Father of the Computer; Ada Lovelace = first computer programmer; Herman Hollerith = punched-card tabulator."
           }
         ]
       },
       {
         id: 3,
         icon: "⚡",
-        xp: 170,
+        xp: 140,
         title: "Chapter 3: The Five Generations of Computers (1946–Present)",
-        desc: "Deep dive into Vacuum Tubes, Transistors, Integrated Circuits, Microprocessors, and Artificial Intelligence.",
+        desc: "1st Gen (1946–1959), 2nd Gen (1959–1965), 3rd Gen (1965–1971), 4th Gen (1971–1980), and 5th Gen (1980 to Present).",
         pages: [
           {
             title: "3.1 First, Second & Third Generations (1946–1971)",
             paragraphs: [
-              "Computer history is divided into five distinct generations, each defined by a breakthrough electronic component that made machines smaller, faster, cooler, and far more affordable.",
-              "First Generation (1946–1956) — Vacuum Tubes: Machines like ENIAC and UNIVAC I used thousands of fragile glass vacuum tubes for circuitry and magnetic drums for memory. They filled entire rooms, consumed enormous electricity, generated intense heat, and had to be programmed in binary Machine Language (0s and 1s).",
-              "Second Generation (1956–1963) — Transistors: Invented at Bell Labs, tiny solid-state transistors replaced bulky vacuum tubes. Computers like the IBM 1401 became faster, smaller, and more reliable, introducing early symbolic assembly languages and high-level programming languages like COBOL and FORTRAN.",
-              "Third Generation (1964–1971) — Integrated Circuits (ICs): Engineers learned how to place hundreds of miniaturized transistors onto a single silicon chip called an Integrated Circuit. Users interacted with computers like the IBM System/360 using keyboards and monitors instead of punched cards, supported by early operating systems."
+              "Computer historians group computers into five generations based on the main electronic technology used inside them. Each generation made computers smaller, cooler, faster, and easier for more people to use.",
+              "First Generation (1946–1959) — Vacuum Tubes: Starting in 1946 through 1959, early computers used glass vacuum tubes to control electrical signals. They were huge—often filling entire rooms—used lots of power, gave off heavy heat, and were programmed mostly in binary machine language (0s and 1s).",
+              "Second Generation (1959–1965) — Transistors: Transistors replaced bulky vacuum tubes. A transistor was much smaller, cooler, and more reliable. Computers became faster and began using easier programming languages like COBOL and FORTRAN.",
+              "Third Generation (1965–1971) — Integrated Circuits (ICs): Many tiny transistors were placed together on a single silicon chip called an Integrated Circuit. Keyboards and monitors became more common, and operating systems helped manage programs smoothly."
             ],
             table: {
-              headers: ["Generation", "Core Technology", "Speed & Size", "Notable Examples"],
+              headers: ["Generation", "Time Period", "Main Technology", "What Changed for Users"],
               rows: [
-                ["1st (1946–1956)", "Vacuum Tubes", "Milliseconds • Room-sized", "ENIAC, EDVAC, UNIVAC I"],
-                ["2nd (1956–1963)", "Transistors", "Microseconds • Closet-sized", "IBM 1401, IBM 7094"],
-                ["3rd (1964–1971)", "Integrated Circuits (IC)", "Nanoseconds • Desk-sized", "IBM System/360, PDP-8"],
-                ["4th (1971–Present)", "Microprocessors (VLSI)", "Picoseconds • Laptop/Phone", "Intel 4004, Apple Mac, PC"],
-                ["5th (Present & Beyond)", "ULSI & Artificial Intelligence", "Parallel Quantum/AI • Pocket/Cloud", "AI Assistants, Supercomputers"]
+                ["1st Generation", "1946–1959", "Vacuum Tubes", "Giant room-sized machines, high heat, binary machine code"],
+                ["2nd Generation", "1959–1965", "Transistors", "Smaller, faster, less heat, assembly & COBOL/FORTRAN"],
+                ["3rd Generation", "1965–1971", "Integrated Circuits (IC)", "Silicon chips, keyboards & monitors, operating systems"],
+                ["4th Generation", "1971–1980", "Microprocessors (VLSI)", "Full CPU on a single chip, personal & desktop computing"],
+                ["5th Generation", "1980 to Present", "ULSI, AI & Modern Tech", "Fast PCs, smartphones, cloud tools, voice & AI assistants"]
               ]
             },
-            takeaway: "Key Exam Takeaway: Memorize the progression: Vacuum Tubes → Transistors → Integrated Circuits → Microprocessors → AI & ULSI."
+            takeaway: "Easy Takeaway: 1st Gen = 1946–1959 (Vacuum Tubes); 2nd Gen = 1959–1965 (Transistors); 3rd Gen = 1965–1971 (Integrated Circuits)."
           },
           {
-            title: "3.2 Fourth & Fifth Generations: Microprocessors & Artificial Intelligence",
+            title: "3.2 Fourth & Fifth Generations (1971–1980 & 1980 to Present Date)",
             paragraphs: [
-              "Fourth Generation (1971–Present) — Microprocessors (VLSI): In 1971, Intel released the Intel 4004, placing an entire Central Processing Unit onto a single silicon chip using Very Large Scale Integration (VLSI). This single invention sparked the personal computer revolution, bringing desktops, laptops, graphical user interfaces (GUIs), the mouse, and the global Internet into homes and schools worldwide.",
-              "Fifth Generation (Present & Beyond) — ULSI & Artificial Intelligence: Today's fifth generation uses Ultra Large Scale Integration (ULSI), parallel processing, cloud computing, and Artificial Intelligence (AI). Rather than waiting only for rigid step-by-step commands, fifth-generation systems understand natural human speech, recognize images and handwriting, translate languages in real time, and assist students directly—just like the Read Aloud and AI Tutor features inside Zoogo CompuStep."
+              "Fourth Generation (1971–1980) — Microprocessors (VLSI): Using Very Large Scale Integration (VLSI), engineers packed thousands of components onto one tiny chip called a microprocessor. From 1971 to 1980, microprocessors put the main processing power of a computer onto a single chip, paving the way for personal and desktop computers.",
+              "Fifth Generation (1980 to Present Date) — Modern Computing, ULSI & AI: From 1980 to the present date, Ultra Large Scale Integration (ULSI), graphical screens, the Internet, mobile devices, cloud storage, and Artificial Intelligence (AI) transformed daily life. Today, students can study on Chromebooks and phones, search information instantly, and learn with interactive tutors."
             ],
-            takeaway: "Key Exam Takeaway: The Intel 4004 microprocessor launched the 4th Generation, while AI, machine learning, and ULSI define the 5th Generation."
+            takeaway: "Easy Takeaway: 4th Gen = 1971–1980 (Microprocessors / VLSI); 5th Gen = 1980 to present date (ULSI, modern systems & AI)."
           }
         ]
       },
       {
         id: 4,
         icon: "🖥️",
-        xp: 160,
-        title: "Chapter 4: Types & Classifications of Computers",
-        desc: "Classifying computers by processing power (Supercomputers to Microcomputers) and data type (Analog, Digital, Hybrid).",
+        xp: 120,
+        title: "Chapter 4: Types & Sizes of Computers Made Simple",
+        desc: "Supercomputers, Mainframes, Minicomputers, Microcomputers, plus Analog, Digital, and Hybrid computers.",
         pages: [
           {
-            title: "4.1 Classification by Size & Processing Power",
+            title: "4.1 From Giant Supercomputers to Everyday Microcomputers",
             paragraphs: [
-              "Computers are built in four primary sizes depending on how many users they serve and how complex their calculations are. At the very top stand Supercomputers—the fastest, most powerful machines on Earth. Capable of performing quadrillions of calculations per second (measured in FLOPS), supercomputers forecast global hurricanes, simulate nuclear physics, and train advanced AI models.",
-              "Below supercomputers are Mainframe Computers—massive, ultra-reliable enterprise servers used by international banks, airlines, and national governments to process millions of simultaneous financial transactions every minute without downtime.",
-              "Next are Minicomputers (Midrange Servers), which serve medium-sized companies, universities, and hospital departments. Finally, at the personal level are Microcomputers—the computers powered by a single microprocessor that you use every day, including desktop PCs, laptops, Chromebooks, tablets, and smartphones."
+              "Not all computers are built for the same job. Supercomputers are the fastest and most expensive computers in the world. Scientists use them for weather forecasts, space research, climate modeling, and heavy scientific simulations that would take regular computers years to finish.",
+              "Mainframe Computers are powerful workhorses used by big banks, insurance companies, and airlines. Imagine thousands of people checking bank balances or booking flights at the exact same second—a mainframe handles huge loads reliably day and night.",
+              "Minicomputers (or midrange servers) serve medium-sized organizations or specific departments, while Microcomputers are personal computers designed for one person at a time—including desktop PCs, laptops, Chromebooks, tablets, and smartphones."
             ],
-            takeaway: "Key Exam Takeaway: From largest to smallest: Supercomputer → Mainframe → Minicomputer → Microcomputer (PC, Chromebook, Smartphone)."
+            takeaway: "Easy Takeaway: Supercomputers = extreme scientific speed; Mainframes = huge transaction volume; Microcomputers = personal devices like PCs, Chromebooks, and phones."
           },
           {
-            title: "4.2 Classification by Data Handling: Analog, Digital & Hybrid",
+            title: "4.2 Analog, Digital & Hybrid Computers Explained",
             paragraphs: [
-              "Computers are also grouped by how they represent signals. Analog Computers measure continuous physical quantities such as temperature, voltage, pressure, or speed—examples include traditional car speedometers and analog thermometers.",
-              "Digital Computers process discrete binary digits—zeros (0) and ones (1)—representing electrical 'off' and 'on' states. Because binary signals are immune to minor electrical noise, digital computers deliver extraordinary precision and power every laptop, smartphone, calculator, and web server.",
-              "Hybrid Computers combine both technologies inside one specialized system. For example, in a hospital Intensive Care Unit (ICU), analog sensors continuously monitor a patient's heartbeat and blood pressure, while a digital processor immediately converts those waves into precise numbers and triggers automated alerts."
+              "Computers also differ by how they read signals. Analog computers measure smooth, continuous changes like temperature, speed, or pressure—for example, a traditional needle speedometer or an analog thermometer.",
+              "Digital computers work with clear on/off electrical pulses represented as 1s and 0s (binary). Almost every modern computer, phone, tablet, and smart TV is digital because binary signals are clean, accurate, and easy to store.",
+              "Hybrid computers blend both analog and digital parts. In a hospital or airplane, analog sensors can measure continuous physical readings while a digital computer displays exact numbers and sounds alarms if something needs attention."
             ],
-            takeaway: "Key Exam Takeaway: Analog handles continuous waves; Digital handles binary 0s and 1s; Hybrid combines both (common in hospitals and aviation)."
+            takeaway: "Easy Takeaway: Analog = continuous measurements; Digital = binary (0s and 1s); Hybrid = combines analog and digital."
           }
         ]
       },
       {
         id: 5,
-        icon: "💾",
-        xp: 180,
-        title: "Chapter 5: Hardware, CPU, Memory & Storage up to Saganbyte",
-        desc: "Inside the CPU (ALU, CU, Registers), RAM vs. ROM, Secondary Storage, and every unit from Bit to Saganbyte.",
+        icon: "🧠",
+        xp: 130,
+        title: "Chapter 5: Inside the CPU & How Hardware Works",
+        desc: "Understand the Control Unit, ALU, Registers, Motherboard, and how hardware and software team up.",
         pages: [
           {
-            title: "5.1 Inside the CPU, RAM vs. ROM & Secondary Storage",
+            title: "5.1 Inside the CPU: CU, ALU & Registers",
             paragraphs: [
-              "Hardware refers to every physical component of a computer you can see and touch. At the heart of the motherboard sits the Central Processing Unit (CPU)—the brain of the computer—composed of three vital parts: the Arithmetic Logic Unit (ALU), which executes all math and comparisons; the Control Unit (CU), which directs traffic between memory and devices; and Registers, ultra-fast microscopic storage slots inside the CPU.",
-              "Primary Memory holds active instructions and splits into two essential types. RAM (Random Access Memory) is temporary, volatile workspace memory—when you open apps, your browser loads them into RAM for instant speed, and everything in RAM clears when power shuts off. ROM (Read-Only Memory) is permanent, non-volatile memory containing the essential startup firmware (BIOS/UEFI) that wakes the computer up when you press the power button.",
-              "For long-term file keeping, computers rely on Secondary Storage: Solid-State Drives (SSDs) using fast flash memory chips with no moving parts, Hard Disk Drives (HDDs) using spinning magnetic platters, Optical Discs (CD/DVD/Blu-ray), and portable USB Flash Drives."
+              "If a computer were a human body, the Central Processing Unit (CPU) would be its decision-making center. Sitting on the main circuit board (the motherboard), the CPU fetches instructions, does calculations, and tells other parts what to do.",
+              "The CPU has three key helpers. The Arithmetic Logic Unit (ALU) handles math (adding, subtracting, comparing numbers like 'is A greater than B?'). The Control Unit (CU) acts like a traffic director—reading instructions and sending signals to memory, input, and output parts. Registers are tiny, super-fast storage spots right inside the CPU that hold numbers while they are actively being used.",
+              "Remember: hardware is anything physical you can touch (keyboard, screen, CPU chip, cable), while software is the set of instructions (apps, browsers, games, Word) that tells the hardware what to do."
             ],
-            takeaway: "Key Exam Takeaway: RAM is fast, temporary, and volatile; ROM is permanent and stores boot instructions; SSDs are much faster and more durable than mechanical HDDs."
-          },
-          {
-            title: "5.2 Complete Digital Storage Hierarchy: From Bit to Saganbyte",
-            paragraphs: [
-              "Every letter, photo, song, and video inside a computer is stored using binary digits. A single 0 or 1 is called a Bit (Binary Digit)—the smallest unit of computer data. Grouping 4 bits creates a Nibble, and grouping 8 bits creates 1 Byte, which is enough memory to store one typed character such as the letter 'Z'.",
-              "As digital files grew from plain text to high-definition video and global data centers, computer scientists established larger units in steps of 1,024 (2^10) from Kilobyte up through Terabyte, Petabyte, Exabyte, Zettabyte, Yottabyte, Brontobyte, Geopbyte, and all the way up to the astronomical Saganbyte—named in honor of astronomer Carl Sagan to represent unfathomably vast cosmic-scale data."
-            ],
-            table: {
-              headers: ["Storage Unit", "Symbol", "Equivalent Value"],
-              rows: [
-                ["Bit", "b", "Smallest binary unit (0 or 1)"],
-                ["Nibble", "—", "4 Bits"],
-                ["Byte", "B", "8 Bits (1 text character)"],
-                ["Kilobyte", "KB", "1,024 Bytes"],
-                ["Megabyte", "MB", "1,024 KB"],
-                ["Gigabyte", "GB", "1,024 MB"],
-                ["Terabyte", "TB", "1,024 GB"],
-                ["Petabyte", "PB", "1,024 TB"],
-                ["Exabyte", "EB", "1,024 PB"],
-                ["Zettabyte", "ZB", "1,024 EB"],
-                ["Yottabyte", "YB", "1,024 ZB"],
-                ["Brontobyte", "BB", "1,024 YB"],
-                ["Geopbyte", "GB*", "1,024 Brontobytes"],
-                ["Saganbyte", "SB", "1,024 Geopbytes (Astronomical Scale)"]
-              ]
-            },
-            takeaway: "Key Exam Takeaway: 8 Bits = 1 Byte; 1,024 Bytes = 1 KB; and the hierarchy climbs past Yottabyte, Brontobyte, and Geopbyte up to Saganbyte."
+            takeaway: "Easy Takeaway: ALU does math and logic; CU directs instructions; Registers hold active data right inside the CPU."
           }
         ]
       },
       {
         id: 6,
-        icon: "⌨️",
-        xp: 160,
-        title: "Chapter 6: Complete Keyboard Anatomy & Interactive Practice",
-        desc: "The 5 key zones of a standard 104-key QWERTY keyboard, modifier keys, and interactive key tester.",
+        icon: "💾",
+        xp: 140,
+        title: "Chapter 6: Memory & Storage — RAM, ROM & Saganbyte",
+        desc: "Clear difference between RAM and ROM, secondary storage drives, and every unit from Bit to Saganbyte.",
         pages: [
           {
-            title: "6.1 The Five Zones of a Computer Keyboard",
+            title: "6.1 RAM vs. ROM & Secondary Storage Drives",
             paragraphs: [
-              "A standard desktop keyboard contains 104 keys arranged in the QWERTY layout (named after the first six letters on the top-left alphabet row). To master fast typing and keyboard shortcuts, every student should know the five functional zones of the keyboard:",
-              "1. Alphanumeric Keys: The main typing block containing letters A–Z, numbers 0–9, punctuation marks, and the Spacebar. 2. Function Keys (F1–F12): The top row providing quick system actions—such as F1 for Help, F2 to Rename a file, F5 to Refresh a page, and F11 for Full-Screen mode.",
-              "3. Modifier & Control Keys: Special keys like Ctrl (Control), Alt (Alternate), Shift, Windows/Command, Esc (Escape), and Tab that change what other keys do when pressed together. 4. Navigation Keys: The Arrow keys, Home, End, Page Up, Page Down, Insert, and Delete used to move cleanly through documents. 5. Numeric Keypad: The calculator-style number pad on the right side, controlled by the Num Lock key."
+              "Students often ask why a computer needs both RAM and a storage drive. Think of a storage drive (like an SSD or hard drive) as your schoolbag or bookshelf where you keep all your notebooks even when you go to sleep. Think of RAM (Random Access Memory) as the open desk in front of you where you spread out the exact book you are reading right now.",
+              "RAM is fast and volatile—meaning when you turn off the power, unsaved work sitting in RAM is cleared. ROM (Read-Only Memory) is non-volatile memory that keeps vital startup instructions safe even when the computer is off so the machine knows how to wake up.",
+              "Secondary storage includes Solid-State Drives (SSDs) with fast memory chips and no spinning parts, Hard Disk Drives (HDDs) with magnetic platters, USB flash drives, and memory cards."
             ],
-            interactiveKeyboard: true,
-            takeaway: "Key Exam Takeaway: Tap any key on the interactive keyboard above to inspect its exact role in computing."
+            takeaway: "Easy Takeaway: RAM is temporary desk space (volatile); ROM is permanent startup memory (non-volatile); SSDs store files long-term."
+          },
+          {
+            title: "6.2 Data Units: From Bit & Byte Up to Saganbyte",
+            paragraphs: [
+              "Computers store everything using binary digits—0 or 1. One single 0 or 1 is a Bit. Four bits make a Nibble, and eight bits make one Byte (enough space for a single character like 'A').",
+              "As files get bigger, we move up from Kilobyte (KB), Megabyte (MB), Gigabyte (GB), and Terabyte (TB) to Petabyte (PB), Exabyte (EB), Zettabyte (ZB), Yottabyte (YB), Brontobyte (BB), Geopbyte, and up to the Saganbyte—named in honor of astronomer Carl Sagan to describe massive, astronomical amounts of data."
+            ],
+            table: {
+              headers: ["Unit", "Short Form", "Simple Note"],
+              rows: [
+                ["Bit", "b", "Single binary digit: 0 or 1"],
+                ["Nibble", "—", "4 bits"],
+                ["Byte", "B", "8 bits (1 character)"],
+                ["Kilobyte / Megabyte / Gigabyte", "KB / MB / GB", "Small files, photos, apps & videos"],
+                ["Terabyte / Petabyte / Exabyte", "TB / PB / EB", "Large drives & big data centers"],
+                ["Zettabyte / Yottabyte / Brontobyte", "ZB / YB / BB", "Global internet & massive scale"],
+                ["Geopbyte / Saganbyte", "GB* / SB", "Saganbyte honors Carl Sagan at cosmic scale"]
+              ]
+            },
+            takeaway: "Easy Takeaway: 8 Bits = 1 Byte; units grow past TB, PB, EB, ZB, YB, Brontobyte, and Geopbyte up to Saganbyte."
           }
         ]
       },
       {
         id: 7,
-        icon: "📊",
-        xp: 200,
-        title: "Chapter 7: Complete Microsoft Office Suite Mastery",
-        desc: "Thorough guides to Word, Excel, PowerPoint, Access, Publisher, and Outlook.",
+        icon: "⌨️",
+        xp: 120,
+        title: "Chapter 7: Keyboard Layout & Essential Keys",
+        desc: "How a standard keyboard is grouped into easy zones so typing and shortcuts feel natural.",
         pages: [
           {
-            title: "7.1 Microsoft Word & Microsoft Excel",
+            title: "7.1 Understanding the Keys on Your Keyboard",
             paragraphs: [
-              "Microsoft Word (.docx) is the world's leading word-processing software used to write, format, and publish professional letters, essays, books, resumes, and school reports. Its Ribbon interface organizes tools into logical tabs—Home (fonts, alignment, bullet lists), Insert (tables, pictures, page numbers), Layout (margins, orientation), and Review (spell check, word count, track changes).",
-              "Microsoft Excel (.xlsx) is a powerful electronic spreadsheet application built for numbers, budgets, school gradebooks, and data analysis. An Excel workbook consists of worksheets divided into vertical Columns (labeled A, B, C...) and horizontal Rows (numbered 1, 2, 3...). Where a column and row meet forms a Cell (such as B4).",
-              "Excel's true power lies in Formulas and Functions, which always begin with an equals sign (=). Essential functions every student must master include =SUM(A1:A10) to add numbers, =AVERAGE(A1:A10) to find the mean, =MAX(A1:A10) and =MIN(A1:A10) to find highest and lowest values, and =IF(B2>=70, \"Pass\", \"Retake\") for logical decision-making."
+              "Most standard keyboards use the QWERTY layout, named after the first six letters on the top row of letters (Q-W-E-R-T-Y). Knowing where keys live helps you type faster without hunting and pecking.",
+              "The main typing area holds letters, numbers, punctuation, and the Spacebar. Above the number row sit the Function keys (F1 to F12), which perform quick actions like opening Help (F1), renaming a file (F2), or refreshing a screen (F5).",
+              "Special keys like Shift, Ctrl, Alt, Tab, Caps Lock, Enter, Backspace, and Delete help you capitalize letters, trigger shortcuts, move between fields, and edit text cleanly."
             ],
-            takeaway: "Key Exam Takeaway: Word files end in .docx; Excel files end in .xlsx; every Excel formula or function must start with an equals sign (=)."
-          },
-          {
-            title: "7.2 PowerPoint, Access, Publisher & Outlook",
-            paragraphs: [
-              "Microsoft PowerPoint (.pptx) is presentation software used to design visual slideshows for classrooms, business pitches, and seminars. Students combine concise bullet points, charts, SmartArt diagrams, Slide Transitions (visual effects between slides), and Animations (movement applied to individual text or objects).",
-              "Microsoft Access (.accdb) is a Relational Database Management System (RDBMS) designed to store and query massive structured records—such as thousands of student registrations or hospital records—using four core objects: Tables (store raw records), Queries (search and filter data), Forms (user-friendly data entry screens), and Reports (formatted summaries for printing).",
-              "Microsoft Publisher (.pub) is a desktop publishing application focused on exact visual page layout for brochures, flyers, certificates, newsletters, and greeting cards. Finally, Microsoft Outlook is a personal information manager combining professional Email, Calendar scheduling, Contacts, and Task lists in one workspace."
-            ],
-            takeaway: "Key Exam Takeaway: PowerPoint = Slides (.pptx); Access = Relational Databases (.accdb); Publisher = Flyers & Page Design (.pub); Outlook = Email & Calendar."
+            interactiveKeyboard: true,
+            takeaway: "Easy Takeaway: Practice using Shift for capitals/symbols and Ctrl shortcuts to save time every day."
           }
         ]
       },
       {
         id: 8,
-        icon: "🏆",
-        xp: 180,
-        title: "Chapter 8: Master Productivity & Exam Readiness Guide",
-        desc: "How top computer science students combine keyboard fluency, digital safety, and troubleshooting.",
+        icon: "⚙️",
+        xp: 120,
+        title: "Chapter 8: Operating Systems (Windows, ChromeOS, macOS, Android & iOS)",
+        desc: "What an Operating System does and how popular systems compare.",
         pages: [
           {
-            title: "8.1 Digital Safety, File Management & Troubleshooting",
+            title: "8.1 Why Every Computer Needs an Operating System",
             paragraphs: [
-              "Mastering computers is not just about memorizing definitions—it is about smart daily habits. Always organize your work into clearly named folders (for example, 'Zoogo_Study_Notes' rather than 'Untitled1'), save frequently using Ctrl + S, and keep backup copies in cloud storage so a lost or damaged device never destroys months of effort.",
-              "Protect your digital accounts by creating strong, unique passwords mixing uppercase letters, lowercase letters, numbers, and symbols, and enabling Two-Factor Authentication (2FA). Never download suspicious attachments or click unknown links promising free prizes.",
-              "Congratulations on completing all 8 chapters of ZOOGO COMPUSTEP! Head over to the Shortcuts tab to test your reflexes, ask the AI Tutor any final review questions, and take the Certification Exam to claim your official diploma signed by MARCUS KONTEH."
+              "An Operating System (OS) is the main manager software that starts when you turn on a device. It connects your apps to your screen, keyboard, memory, and storage, and lets you open programs, switch windows, and manage files.",
+              "Common operating systems include Microsoft Windows (widely used on PCs in schools, offices, and homes), ChromeOS (fast, cloud-friendly system on Chromebooks), macOS (used on Apple Mac computers), Android (used on many phones and tablets), and iOS (used on iPhones)."
             ],
-            takeaway: "Key Exam Takeaway: You have completed the entire textbook curriculum! Take the Certification Exam next to earn your official certificate."
+            takeaway: "Easy Takeaway: The Operating System manages hardware, memory, files, and apps so you can use your device smoothly."
+          }
+        ]
+      },
+      {
+        id: 9,
+        icon: "📁",
+        xp: 110,
+        title: "Chapter 9: Files, Folders & File Extensions Made Easy",
+        desc: "How to organize your digital work, understand file types, and never lose important files.",
+        pages: [
+          {
+            title: "9.1 Organizing Your Digital Schoolbag",
+            paragraphs: [
+              "Imagine throwing every loose paper into one giant box with no labels—finding your homework would take forever. A file is a single saved item (like a document, photo, or spreadsheet), and a folder is a container that holds related files or smaller folders.",
+              "File extensions are the short letters after a dot at the end of a file name, such as .docx (Word), .xlsx (Excel), .pptx (PowerPoint), .pdf (portable document), or .jpg (image). They tell your computer which program should open the file."
+            ],
+            takeaway: "Easy Takeaway: Give files clear names, sort them into folders, and pay attention to extensions like .docx, .xlsx, and .pptx."
+          }
+        ]
+      },
+      {
+        id: 10,
+        icon: "🌐",
+        xp: 120,
+        title: "Chapter 10: Networks, the Internet & Cloud Basics",
+        desc: "How devices connect, the difference between the Internet and the Web, and how cloud storage works.",
+        pages: [
+          {
+            title: "10.1 Connecting Devices & Using the Cloud",
+            paragraphs: [
+              "A computer network is two or more devices connected together so they can share data, printers, or internet access. A local network (LAN) connects nearby devices in a home, school lab, or office, while the Internet connects millions of networks across the globe.",
+              "The World Wide Web is the collection of websites and pages you visit through a browser (like Chrome or Edge) using web addresses. Cloud storage means saving files on remote servers over the internet so you can open them from another device or keep a safe backup."
+            ],
+            takeaway: "Easy Takeaway: Networks link devices together; the Internet is a global network of networks; the cloud stores files online for access and backup."
+          }
+        ]
+      },
+      {
+        id: 11,
+        icon: "🛡️",
+        xp: 120,
+        title: "Chapter 11: Digital Safety, Passwords & Smart Habits Online",
+        desc: "Simple, practical rules to protect your accounts, avoid scams, and stay safe online.",
+        pages: [
+          {
+            title: "11.1 Protecting Yourself & Your Data",
+            paragraphs: [
+              "Staying safe online starts with strong passwords. Avoid easy guesses like '123456' or your birthday; instead, use a longer password or passphrase mixing letters, numbers, and symbols, and turn on Two-Factor Authentication (2FA) whenever available.",
+              "Watch out for phishing messages—fake emails, texts, or links pretending to be a trusted bank, school, or prize giveaway to steal your login. Always check web addresses carefully and keep your software updated."
+            ],
+            takeaway: "Easy Takeaway: Use strong unique passwords, turn on 2FA, and never trust suspicious links or urgent login requests."
+          }
+        ]
+      },
+      {
+        id: 12,
+        icon: "📦",
+        xp: 140,
+        title: "Chapter 12: Welcome to the Microsoft Office Suite Overview",
+        desc: "A clear tour of the entire Microsoft Office / Microsoft 365 family and what each program does best.",
+        pages: [
+          {
+            title: "12.1 What Is the Microsoft Office Suite?",
+            paragraphs: [
+              "The Microsoft Office Suite is a collection of productivity programs built to help students, teachers, business owners, and creators write, calculate, present, organize data, design publications, and communicate professionally.",
+              "Because the programs share familiar menus, buttons, and keyboard shortcuts (like Ctrl+C, Ctrl+V, Ctrl+S, and Ctrl+P), once you learn one program in the suite, learning the others becomes much easier."
+            ],
+            table: {
+              headers: ["Program", "Common File Type", "Main Purpose"],
+              rows: [
+                ["Microsoft Word", ".docx", "Letters, essays, reports, books, resumes"],
+                ["Microsoft Excel", ".xlsx", "Spreadsheets, budgets, tables, formulas, charts"],
+                ["Microsoft PowerPoint", ".pptx", "Slide presentations for class, talks, and pitches"],
+                ["Microsoft Access", ".accdb", "Databases with tables, forms, queries, and reports"],
+                ["Microsoft Publisher", ".pub", "Flyers, brochures, certificates, newsletters, cards"],
+                ["Microsoft Outlook", ".pst / cloud", "Email inbox, calendar, contacts, and tasks"],
+                ["Microsoft OneNote", "Notebook", "Digital notebooks, study tabs, and quick notes"]
+              ]
+            },
+            takeaway: "Easy Takeaway: Each Microsoft Office tool has a clear specialty—Word for text, Excel for numbers/data, PowerPoint for slides, Access for databases, Publisher for layouts, and Outlook for email & calendar."
+          }
+        ]
+      },
+      {
+        id: 13,
+        icon: "📝",
+        xp: 160,
+        title: "Chapter 13: Microsoft Word — Documents, Formatting & Practice Lab",
+        desc: "How to write clean documents, format text and paragraphs, insert tables/images, and complete a hands-on Word lab.",
+        pages: [
+          {
+            title: "13.1 Writing, Formatting & Page Setup in Word",
+            paragraphs: [
+              "Microsoft Word is your go-to tool whenever you are creating text-heavy documents such as school assignments, applications, letters, lesson notes, or multi-page guides. At the top is the Ribbon, split into tabs like Home, Insert, Design, Layout, and Review.",
+              "On the Home tab, you can pick a readable font, adjust font size, apply Bold (Ctrl+B), Italic (Ctrl+I), or Underline (Ctrl+U), change text color, and align paragraphs (Left, Center, Right, or Justify). Using Heading styles also makes long documents neat and easy to scan.",
+              "Under the Insert tab, you can add tables, pictures, page numbers, or a Page Break (Ctrl+Enter) to start a new section at the top of the next page. Under Layout, you can set margins and Portrait or Landscape orientation, and under Review you can check spelling and grammar."
+            ],
+            lab: {
+              title: "✍️ Hands-On Microsoft Word Practice Lab (15 Minutes)",
+              steps: [
+                "<strong>Set Up &amp; Type a Clean Title:</strong> Open a blank document, type <strong>ZOOGO COMPUSTEP — STUDY REPORT</strong>, center-align it (<code>Ctrl + E</code>), make it <strong>Bold</strong> (<code>Ctrl + B</code>), and use a clear size like <strong>18 pt</strong>.",
+                "<strong>Switch to Left Alignment for Body Text:</strong> Press <code>Enter</code>, switch back to left alignment (<code>Ctrl + L</code>), set font size to <strong>12 pt</strong>, and turn off Bold (<code>Ctrl + B</code>).",
+                "<strong>Create a Bulleted Checklist:</strong> Type <strong>Topics Completed:</strong>, press <code>Enter</code>, turn on bullets (<code>Ctrl + Shift + L</code>), and list at least four topics (such as <em>Generations (1946–Present)</em>, <em>RAM vs. ROM</em>, <em>Saganbyte</em>, and <em>Microsoft Office</em>).",
+                "<strong>Insert a 2-Column Table:</strong> Go to <strong>Insert → Table</strong> and pick a <strong>2 × 4</strong> grid. List four apps (<em>Word</em>, <em>Excel</em>, <em>PowerPoint</em>, <em>Access</em>) on the left and a short summary of each on the right.",
+                "<strong>Add a Page Break &amp; Save:</strong> Press <code>Ctrl + Enter</code> to start a fresh second page for <strong>Notes &amp; Summary</strong>, then save with <code>Ctrl + S</code> as <code>Zoogo_Word_Practice.docx</code>."
+              ]
+            },
+            takeaway: "Easy Takeaway: Word (.docx) is best for structured writing; use Home for text/alignment, Insert for tables/breaks, Layout for page setup, and Ctrl+S to save."
+          }
+        ]
+      },
+      {
+        id: 14,
+        icon: "📈",
+        xp: 170,
+        title: "Chapter 14: Microsoft Excel — Formulas, Charts & Practice Lab",
+        desc: "Learn cells, ranges, essential functions (=SUM, =AVERAGE, =MIN, =MAX, =IF), charts, and a hands-on Excel lab.",
+        pages: [
+          {
+            title: "14.1 Cells, Formulas, Charts & Hands-On Excel Lab",
+            paragraphs: [
+              "Microsoft Excel works like a giant smart grid made of vertical Columns (A, B, C...) and horizontal Rows (1, 2, 3...). Where a column and row cross is a Cell—for example, cell C5 is in Column C and Row 5. A group of cells together, like A1:A10, is called a range.",
+              "Every formula or function in Excel starts with an equals sign (=). Starting with = tells Excel to calculate: =SUM(B2:B8) adds numbers, =AVERAGE(B2:B8) finds the mean, =MAX(B2:B8) finds the highest value, =MIN(B2:B8) finds the lowest value, and =IF(E2>=70,\"Pass\",\"Review\") tests a condition and displays a result automatically."
+            ],
+            lab: {
+              title: "📊 Hands-On Microsoft Excel Practice Lab (15 Minutes)",
+              steps: [
+                "<strong>Build a Mini Score Table:</strong> Put headers in <code>A1:F1</code>: <code>Student Name</code>, <code>Test 1</code>, <code>Test 2</code>, <code>Total</code>, <code>Average</code>, <code>Status</code>. Fill rows <code>2</code> to <code>5</code> with four student names and scores between <code>50</code> and <code>98</code>.",
+                "<strong>Calculate Totals with =SUM:</strong> In cell <code>D2</code>, type <code>=SUM(B2:C2)</code> and press <code>Enter</code>, then drag the fill handle down to <code>D5</code>.",
+                "<strong>Calculate Averages with =AVERAGE:</strong> In cell <code>E2</code>, type <code>=AVERAGE(B2:C2)</code> and press <code>Enter</code>, then drag down to <code>E5</code>.",
+                "<strong>Test Pass/Review with =IF:</strong> In cell <code>F2</code>, type <code>=IF(E2>=70,\"Pass\",\"Review\")</code> and press <code>Enter</code>, then drag down to <code>F5</code>.",
+                "<strong>Find Class High &amp; Low:</strong> In cell <code>B7</code> type <code>=MAX(B2:C5)</code> for highest score, and in <code>B8</code> type <code>=MIN(B2:C5)</code> for lowest score."
+              ]
+            },
+            takeaway: "Easy Takeaway: Every Excel formula starts with =. Master =SUM, =AVERAGE, =MIN, =MAX, and =IF."
+          }
+        ]
+      },
+      {
+        id: 15,
+        icon: "📽️",
+        xp: 140,
+        title: "Chapter 15: Microsoft PowerPoint — Designing Clear Presentations",
+        desc: "How to build engaging slides, keep text brief, use transitions/animations wisely, and present smoothly.",
+        pages: [
+          {
+            title: "15.1 Making Slides That People Actually Enjoy Watching",
+            paragraphs: [
+              "Microsoft PowerPoint helps you share ideas visually on a screen or projector. Keep slides clear and readable: use a strong title, short bullet points, helpful visuals, large fonts, and high color contrast instead of crowding a whole essay onto one slide.",
+              "Slide Transitions control how one slide moves into the next, while Animations control how text or pictures appear or move on a slide. Press F5 to start a slideshow from the first slide, Shift+F5 to start from the current slide, and Esc to exit."
+            ],
+            takeaway: "Easy Takeaway: Keep slides concise with strong contrast, press F5 to start from Slide 1, and press Esc to end."
+          }
+        ]
+      },
+      {
+        id: 16,
+        icon: "🗄️",
+        xp: 140,
+        title: "Chapter 16: Microsoft Access — Tables, Queries, Forms & Reports",
+        desc: "Understand how structured databases store records and how Access organizes data beyond a simple spreadsheet.",
+        pages: [
+          {
+            title: "16.1 Why Databases Matter & The Four Access Objects",
+            paragraphs: [
+              "When you have hundreds or thousands of connected records—such as students, classes, customers, or inventory—a database keeps records organized. Microsoft Access (.accdb) uses four core objects.",
+              "Tables store raw data in rows and columns; Queries search and filter matching records; Forms give clean screens for entering or viewing one record at a time; and Reports format data cleanly for printing or sharing."
+            ],
+            takeaway: "Easy Takeaway: Tables store data, Queries find specific records, Forms help enter data, and Reports present data."
+          }
+        ]
+      },
+      {
+        id: 17,
+        icon: "📰",
+        xp: 130,
+        title: "Chapter 17: Microsoft Publisher — Flyers, Brochures & Page Layout",
+        desc: "How desktop publishing differs from word processing and how to design eye-catching print layouts.",
+        pages: [
+          {
+            title: "17.1 Designing Brochures, Flyers & Certificates",
+            paragraphs: [
+              "Microsoft Publisher (.pub) focuses on exact visual page layout for flyers, folded brochures, event posters, programs, greeting cards, and certificates.",
+              "Good layout balances clear headlines, readable text, clean images, and open white space so the page feels inviting rather than crowded."
+            ],
+            takeaway: "Easy Takeaway: Publisher (.pub) is built for flyers, brochures, posters, and certificates—use white space to keep layouts clean."
+          }
+        ]
+      },
+      {
+        id: 18,
+        icon: "📧",
+        xp: 140,
+        title: "Chapter 18: Microsoft Outlook & OneNote — Email, Calendar & Notes",
+        desc: "Managing professional email, schedules, tasks, and digital study notebooks across the Microsoft ecosystem.",
+        pages: [
+          {
+            title: "18.1 Email Etiquette, Calendar & OneNote Study Notebooks",
+            paragraphs: [
+              "Microsoft Outlook brings together Email, Calendar, Contacts, and Tasks. Always write a clear Subject line, use a polite greeting, keep messages clear, and double-check recipients and attachments before sending.",
+              "Outlook Calendar tracks deadlines and reminders, while Microsoft OneNote acts as a digital notebook with sections and pages for organizing study notes and ideas."
+            ],
+            takeaway: "Easy Takeaway: Outlook handles email, calendars, and tasks; OneNote organizes digital study notebooks into sections and pages."
+          }
+        ]
+      },
+      {
+        id: 19,
+        icon: "💻",
+        xp: 130,
+        title: "Chapter 19: Software Types, Coding & How Apps Are Built",
+        desc: "System software vs. application software, how programs work behind the scenes, and starting in software creation.",
+        pages: [
+          {
+            title: "19.1 System Software, Application Software & Code",
+            paragraphs: [
+              "System software—such as the operating system and device drivers—keeps the device running and connects hardware with programs. Application software—such as Word, Excel, browsers, educational apps, and games—helps users complete tasks.",
+              "Behind every app or website is code written in programming languages (like HTML, CSS, JavaScript, or Python). Practicing step-by-step problem solving helps you move from using software to building your own projects."
+            ],
+            takeaway: "Easy Takeaway: System software runs the device; application software helps you do specific tasks like writing, calculating, or browsing."
+          }
+        ]
+      },
+      {
+        id: 20,
+        icon: "🏆",
+        xp: 180,
+        title: "Chapter 20: Study Mastery, Practice Routine & Certification Guide",
+        desc: "A simple study formula for mastering every chapter, shortcut, and Microsoft Office skill with confidence.",
+        pages: [
+          {
+            title: "20.1 Your Step-by-Step Path to Computer Confidence",
+            paragraphs: [
+              "Build lasting skill by reading one section at a time, using Read Aloud to reinforce key ideas, practicing the Word and Excel labs, drilling shortcuts, and asking the AI Tutor whenever you want a simpler explanation.",
+              "You have reached Chapter 20 of ZOOGO COMPUSTEP—written and created by MARCUS KONTEH. Take the 60-Question Certification Exam whenever you are ready to test your knowledge and earn your certificate!"
+            ],
+            takeaway: "Easy Takeaway: Steady practice + hands-on labs = lasting mastery. Take the 60-Question Exam next to earn your certificate!"
           }
         ]
       }
     ];
 
-    /* ==================== 3. SHORTCUTS & TOUCH DRILL DATA ==================== */
+    /* ==================== 3. SHORTCUT VAULT & TOUCH DRILL ==================== */
     const SHORTCUTS = [
-      { cat: "General PC", keys: "Ctrl + C", desc: "Copy selected text, file, or item" },
-      { cat: "General PC", keys: "Ctrl + X", desc: "Cut (move) selected text or item" },
-      { cat: "General PC", keys: "Ctrl + V", desc: "Paste copied or cut content" },
-      { cat: "General PC", keys: "Ctrl + Z", desc: "Undo your last action" },
-      { cat: "General PC", keys: "Ctrl + Y", desc: "Redo an undone action" },
-      { cat: "General PC", keys: "Ctrl + S", desc: "Save the current document or file" },
-      { cat: "General PC", keys: "Ctrl + A", desc: "Select all items or text on the page" },
-      { cat: "General PC", keys: "Ctrl + F", desc: "Find text inside a page or document" },
-      { cat: "General PC", keys: "Alt + Tab", desc: "Switch rapidly between open apps" },
-      { cat: "Word", keys: "Ctrl + B", desc: "Apply or remove Bold formatting" },
-      { cat: "Word", keys: "Ctrl + I", desc: "Apply or remove Italic formatting" },
-      { cat: "Word", keys: "Ctrl + U", desc: "Apply or remove Underline" },
-      { cat: "Word", keys: "Ctrl + E", desc: "Center-align the selected paragraph" },
-      { cat: "Word", keys: "Ctrl + H", desc: "Open Find and Replace dialog" },
-      { cat: "Word", keys: "Ctrl + Enter", desc: "Insert a clean Page Break" },
-      { cat: "Excel", keys: "Alt + =", desc: "AutoSum selected numbers instantly" },
-      { cat: "Excel", keys: "Ctrl + ;", desc: "Insert today's current date in a cell" },
-      { cat: "Excel", keys: "F2", desc: "Edit the active cell directly" },
-      { cat: "Excel", keys: "Ctrl + Shift + L", desc: "Toggle Filter arrows on table headers" },
-      { cat: "PowerPoint", keys: "F5", desc: "Start slideshow from the first slide" },
+      { cat: "General & Editing", keys: "Ctrl + C", desc: "Copy selected text, file, image, or item" },
+      { cat: "General & Editing", keys: "Ctrl + X", desc: "Cut (move) selected text, file, or item" },
+      { cat: "General & Editing", keys: "Ctrl + V", desc: "Paste copied or cut content" },
+      { cat: "General & Editing", keys: "Ctrl + Shift + V", desc: "Paste as plain unformatted text" },
+      { cat: "General & Editing", keys: "Ctrl + Z", desc: "Undo your last action" },
+      { cat: "General & Editing", keys: "Ctrl + Y", desc: "Redo an undone action" },
+      { cat: "General & Editing", keys: "Ctrl + S", desc: "Save the current document or file" },
+      { cat: "General & Editing", keys: "Ctrl + Shift + S", desc: "Save As (save a new copy or rename)" },
+      { cat: "General & Editing", keys: "Ctrl + A", desc: "Select all text, files, or items on screen" },
+      { cat: "General & Editing", keys: "Ctrl + F", desc: "Find specific words or text" },
+      { cat: "General & Editing", keys: "Ctrl + H", desc: "Find and Replace text" },
+      { cat: "General & Editing", keys: "Ctrl + P", desc: "Open the Print dialog" },
+      { cat: "General & Editing", keys: "Ctrl + N", desc: "Open a brand-new document or window" },
+      { cat: "General & Editing", keys: "Ctrl + O", desc: "Open an existing file" },
+      { cat: "General & Editing", keys: "Ctrl + W", desc: "Close the current document or tab" },
+
+      { cat: "Windows & System", keys: "Win + D", desc: "Show or hide the Desktop immediately" },
+      { cat: "Windows & System", keys: "Win + L", desc: "Lock your PC screen immediately" },
+      { cat: "Windows & System", keys: "Win + E", desc: "Open File Explorer" },
+      { cat: "Windows & System", keys: "Win + I", desc: "Open Windows Settings" },
+      { cat: "Windows & System", keys: "Win + S", desc: "Open Windows Search bar" },
+      { cat: "Windows & System", keys: "Win + V", desc: "Open Clipboard History" },
+      { cat: "Windows & System", keys: "Win + Shift + S", desc: "Take a custom screenshot (Snipping Tool)" },
+      { cat: "Windows & System", keys: "Alt + Tab", desc: "Switch rapidly between open applications" },
+      { cat: "Windows & System", keys: "Alt + F4", desc: "Close active app or shut down Windows" },
+      { cat: "Windows & System", keys: "Ctrl + Shift + Esc", desc: "Open Task Manager directly" },
+
+      { cat: "Function Keys", keys: "F1", desc: "Open Help menu in almost any program" },
+      { cat: "Function Keys", keys: "F2", desc: "Rename a selected file, folder, or Excel cell" },
+      { cat: "Function Keys", keys: "F5", desc: "Refresh active web page or start PowerPoint slideshow" },
+      { cat: "Function Keys", keys: "F7", desc: "Run Spelling & Grammar check in Microsoft Office" },
+      { cat: "Function Keys", keys: "F11", desc: "Toggle Full-Screen mode in browsers & File Explorer" },
+      { cat: "Function Keys", keys: "F12", desc: "Open Save As dialog in Microsoft Office apps" },
+
+      { cat: "Microsoft Word", keys: "Ctrl + B", desc: "Bold selected text" },
+      { cat: "Microsoft Word", keys: "Ctrl + I", desc: "Italicize selected text" },
+      { cat: "Microsoft Word", keys: "Ctrl + U", desc: "Underline selected text" },
+      { cat: "Microsoft Word", keys: "Ctrl + E", desc: "Center-align paragraph" },
+      { cat: "Microsoft Word", keys: "Ctrl + L", desc: "Left-align paragraph" },
+      { cat: "Microsoft Word", keys: "Ctrl + R", desc: "Right-align paragraph" },
+      { cat: "Microsoft Word", keys: "Ctrl + J", desc: "Justify paragraph (even left & right edges)" },
+      { cat: "Microsoft Word", keys: "Ctrl + K", desc: "Insert a clickable Hyperlink" },
+      { cat: "Microsoft Word", keys: "Ctrl + Enter", desc: "Insert a clean Page Break" },
+
+      { cat: "Microsoft Excel", keys: "Alt + =", desc: "AutoSum selected numbers automatically" },
+      { cat: "Microsoft Excel", keys: "Ctrl + ;", desc: "Insert today's current date in a cell" },
+      { cat: "Microsoft Excel", keys: "Ctrl + Shift + ;", desc: "Insert the current time in a cell" },
+      { cat: "Microsoft Excel", keys: "Ctrl + Shift + L", desc: "Toggle Filter dropdown arrows on headers" },
+      { cat: "Microsoft Excel", keys: "Ctrl + T", desc: "Format selected range as an Excel Table" },
+      { cat: "Microsoft Excel", keys: "Ctrl + D", desc: "Fill Down (copy top cell formula/value down)" },
+      { cat: "Microsoft Excel", keys: "Ctrl + R", desc: "Fill Right (copy left cell formula/value right)" },
+      { cat: "Microsoft Excel", keys: "Ctrl + 1", desc: "Open the Format Cells dialog box" },
+
+      { cat: "PowerPoint", keys: "F5", desc: "Start slideshow from Slide 1" },
       { cat: "PowerPoint", keys: "Shift + F5", desc: "Start slideshow from the current slide" },
       { cat: "PowerPoint", keys: "Ctrl + M", desc: "Insert a brand-new slide" },
-      { cat: "PowerPoint", keys: "Ctrl + D", desc: "Duplicate selected slide or shape" },
+      { cat: "PowerPoint", keys: "Ctrl + D", desc: "Duplicate selected slide or object" },
+      { cat: "PowerPoint", keys: "Esc", desc: "End the slideshow presentation" },
+
       { cat: "Browser", keys: "Ctrl + T", desc: "Open a new browser tab" },
       { cat: "Browser", keys: "Ctrl + Shift + T", desc: "Reopen the last closed browser tab" },
-      { cat: "Browser", keys: "Ctrl + L", desc: "Highlight the browser URL address bar" }
+      { cat: "Browser", keys: "Ctrl + D", desc: "Bookmark the current webpage" },
+      { cat: "Browser", keys: "Ctrl + J", desc: "Open Downloads manager page" },
+      { cat: "Browser", keys: "Ctrl + 0", desc: "Reset webpage zoom back to 100%" }
     ];
 
     const DRILLS = [
@@ -1303,37 +1595,98 @@
       { prompt: "Save your document immediately", answer: ["Ctrl", "S"] },
       { prompt: "Make selected text Bold", answer: ["Ctrl", "B"] },
       { prompt: "Find a word on the page", answer: ["Ctrl", "F"] },
-      { prompt: "Select everything on the page", answer: ["Ctrl", "A"] }
+      { prompt: "Select everything on the page", answer: ["Ctrl", "A"] },
+      { prompt: "Open Print dialog", answer: ["Ctrl", "P"] },
+      { prompt: "Lock your Windows computer screen", answer: ["Win", "L"] },
+      { prompt: "Show or hide the Desktop", answer: ["Win", "D"] }
     ];
 
-    /* ==================== 4. CERTIFICATION EXAM QUESTIONS ==================== */
-    const EXAM_QUESTIONS = [
+    /* ==================== 4. FULL 60-QUESTION CERTIFICATION EXAM ==================== */
+    let EXAM_QUESTIONS = [
       { q: "What does the IPOS cycle in computing stand for?", options: ["Internet, Power, Output, System", "Input, Processing, Output, Storage", "Internal, Program, Operating, Software", "Input, Printing, Online, Security"], ans: 1, chapter: 1 },
-      { q: "Who is widely recognized as the 'Father of the Computer' for designing the Analytical Engine?", options: ["Blaise Pascal", "Alan Turing", "Charles Babbage", "Herman Hollerith"], ans: 2, chapter: 2 },
-      { q: "Who wrote the first algorithm intended for a machine, becoming the world's first programmer?", options: ["Ada Lovelace", "Grace Hopper", "Marie Curie", "Katherine Johnson"], ans: 0, chapter: 2 },
-      { q: "Which electronic component defined the First Generation of computers (1946–1956)?", options: ["Transistors", "Microprocessors", "Vacuum Tubes", "Integrated Circuits"], ans: 2, chapter: 3 },
-      { q: "Which generation introduced the single-chip Microprocessor (such as the Intel 4004)?", options: ["Second Generation", "Third Generation", "Fourth Generation", "First Generation"], ans: 2, chapter: 3 },
-      { q: "Which type of computer processes binary 0s and 1s?", options: ["Analog Computer", "Digital Computer", "Mechanical Abacus", "Thermometer"], ans: 1, chapter: 4 },
-      { q: "Which memory is volatile and loses its contents when the computer turns off?", options: ["ROM", "SSD", "RAM", "Blu-ray Disc"], ans: 2, chapter: 5 },
-      { q: "How many bits make up 1 Byte?", options: ["2 Bits", "4 Bits", "8 Bits", "16 Bits"], ans: 2, chapter: 5 },
-      { q: "Which astronomical storage unit sits above Geopbyte in the storage hierarchy?", options: ["Megabyte", "Terabyte", "Saganbyte", "Kilobyte"], ans: 2, chapter: 5 },
-      { q: "Every formula or function in Microsoft Excel must begin with which symbol?", options: ["#", "@", "=", "$"], ans: 2, chapter: 7 },
-      { q: "Which Microsoft Office program is a Relational Database Management System?", options: ["Microsoft Word", "Microsoft Access", "Microsoft Publisher", "Microsoft PowerPoint"], ans: 1, chapter: 7 },
-      { q: "Which keyboard shortcut undoes your last action?", options: ["Ctrl + S", "Ctrl + Z", "Ctrl + P", "Ctrl + B"], ans: 1, chapter: 8 }
+      { q: "Raw, unorganized facts before processing are called:", options: ["Information", "Firmware", "Data", "Output"], ans: 2, chapter: 1 },
+      { q: "What does 'GIGO' stand for in computing?", options: ["Global Input, Global Output", "Garbage In, Garbage Out", "General Information, General Operation", "Graphics In, Graphics Out"], ans: 1, chapter: 1 },
+      { q: "Which computer trait means working for long hours without getting tired or bored?", options: ["Versatility", "Diligence", "Volatility", "Connectivity"], ans: 1, chapter: 1 },
+
+      { q: "Which ancient tool used beads sliding on rods for counting?", options: ["Pascaline", "Abacus", "Analytical Engine", "Stepped Reckoner"], ans: 1, chapter: 2 },
+      { q: "Who built the gear-driven mechanical adding machine called the Pascaline in 1642?", options: ["Charles Babbage", "Blaise Pascal", "John Napier", "Alan Turing"], ans: 1, chapter: 2 },
+      { q: "Who is known as the 'Father of the Computer'?", options: ["Herman Hollerith", "Blaise Pascal", "Charles Babbage", "Gottfried Leibniz"], ans: 2, chapter: 2 },
+      { q: "Who is recognized as the world's first computer programmer for her 1843 notes?", options: ["Ada Lovelace", "Grace Hopper", "Katherine Johnson", "Marie Curie"], ans: 0, chapter: 2 },
+
+      { q: "Which years cover the First Generation of computers (Vacuum Tubes)?", options: ["1946–1959", "1959–1965", "1965–1971", "1971–1980"], ans: 0, chapter: 3 },
+      { q: "Which years cover the Second Generation of computers (Transistors)?", options: ["1946–1959", "1959–1965", "1965–1971", "1980 to present"], ans: 1, chapter: 3 },
+      { q: "Which years cover the Third Generation of computers (Integrated Circuits)?", options: ["1946–1959", "1959–1965", "1965–1971", "1971–1980"], ans: 2, chapter: 3 },
+      { q: "Which years cover the Fourth Generation of computers (Microprocessors / VLSI)?", options: ["1959–1965", "1965–1971", "1971–1980", "1980 to present"], ans: 2, chapter: 3 },
+      { q: "Which period covers the Fifth Generation of computers?", options: ["1946–1959", "1959–1965", "1971–1980", "1980 to present date"], ans: 3, chapter: 3 },
+
+      { q: "Which computers are the fastest and used for complex scientific and weather modeling?", options: ["Microcomputers", "Minicomputers", "Supercomputers", "Analog Thermometers"], ans: 2, chapter: 4 },
+      { q: "Which computers handle massive numbers of bank and airline transactions reliably?", options: ["Mainframe Computers", "Smartwatches", "Calculators", "Analog Gauges"], ans: 0, chapter: 4 },
+      { q: "Desktops, laptops, Chromebooks, tablets, and phones are examples of:", options: ["Supercomputers", "Mainframes", "Microcomputers", "Analog Computers"], ans: 2, chapter: 4 },
+      { q: "Which type of computer measures continuous physical quantities like temperature?", options: ["Digital Computer", "Analog Computer", "Quantum Server", "Mainframe"], ans: 1, chapter: 4 },
+
+      { q: "Which part of the CPU performs math calculations and logical comparisons?", options: ["Control Unit (CU)", "Arithmetic Logic Unit (ALU)", "ROM Chip", "Hard Disk"], ans: 1, chapter: 5 },
+      { q: "Which CPU part directs instructions and coordinates hardware traffic?", options: ["Control Unit (CU)", "ALU", "USB Drive", "Monitor"], ans: 0, chapter: 5 },
+
+      { q: "Which memory is temporary and volatile (clears when power goes off)?", options: ["ROM", "RAM", "SSD", "DVD"], ans: 1, chapter: 6 },
+      { q: "Which memory keeps permanent startup instructions even when powered off?", options: ["RAM", "Cache", "ROM", "Clipboard"], ans: 2, chapter: 6 },
+      { q: "How many Bits make up 1 Byte?", options: ["2 Bits", "4 Bits", "8 Bits", "16 Bits"], ans: 2, chapter: 6 },
+      { q: "Which large storage unit honors astronomer Carl Sagan?", options: ["Saganbyte", "Megabyte", "Nibble", "Kilobyte"], ans: 0, chapter: 6 },
+
+      { q: "Which Function key opens Help in almost any program?", options: ["F1", "F2", "F5", "F12"], ans: 0, chapter: 7 },
+      { q: "Which Function key renames a selected file or folder in Windows?", options: ["F1", "F2", "F7", "F11"], ans: 1, chapter: 7 },
+
+      { q: "What is the main job of an Operating System?", options: ["Print paper only", "Manage hardware, memory, files, and programs", "Replace the keyboard", "Draw charts only"], ans: 1, chapter: 8 },
+      { q: "What is the short ending at the end of a file name (like .docx or .xlsx) called?", options: ["File extension", "Motherboard", "Browser tab", "Virus"], ans: 0, chapter: 9 },
+      { q: "Saving files on remote servers over the internet is called:", options: ["Cloud storage", "Defragmenting", "Typing", "Scanning"], ans: 0, chapter: 10 },
+      { q: "What adds a second security check beyond your password?", options: ["GIGO", "Two-Factor Authentication (2FA)", "Page Break", "Zoom"], ans: 1, chapter: 11 },
+
+      { q: "Which Microsoft Office program is mainly for letters, essays, and reports (.docx)?", options: ["Microsoft Excel", "Microsoft Word", "Microsoft Access", "Microsoft Outlook"], ans: 1, chapter: 13 },
+      { q: "Which shortcut inserts a new Page Break in Microsoft Word?", options: ["Ctrl + Enter", "Ctrl + Z", "Ctrl + P", "F12"], ans: 0, chapter: 13 },
+
+      { q: "Every formula or function in Microsoft Excel must begin with which sign?", options: ["#", "$", "=", "@"], ans: 2, chapter: 14 },
+      { q: "Which Excel function adds numbers across a range such as B2:B8?", options: ["=ADD(B2:B8)", "=SUM(B2:B8)", "=COUNT(B2:B8)", "=TOTAL(B2:B8)"], ans: 1, chapter: 14 },
+      { q: "Which Excel function finds the highest value in a range?", options: ["=MIN()", "=MAX()", "=IF()", "=LEN()"], ans: 1, chapter: 14 },
+
+      { q: "Which shortcut starts a PowerPoint slideshow from the first slide?", options: ["F5", "Ctrl + B", "Ctrl + S", "Ctrl + H"], ans: 0, chapter: 15 },
+      { q: "In Microsoft Access, which object stores raw data in rows and columns?", options: ["Tables", "Transitions", "Margins", "Headers"], ans: 0, chapter: 16 },
+      { q: "Which Microsoft Office app is best for flyers, brochures, and certificates?", options: ["Microsoft Publisher", "Microsoft Excel", "Microsoft Access", "Calculator"], ans: 0, chapter: 17 },
+      { q: "Which Microsoft Office app combines email, calendar, contacts, and tasks?", options: ["Microsoft Outlook", "Paint", "Snipping Tool", "Notepad"], ans: 0, chapter: 18 },
+      { q: "Which Microsoft app is a digital notebook organized into sections and pages?", options: ["Microsoft OneNote", "BIOS", "Task Manager", "Registry"], ans: 0, chapter: 18 },
+      { q: "Which keyboard shortcut undoes your last action?", options: ["Ctrl + Y", "Ctrl + Z", "Ctrl + X", "Ctrl + S"], ans: 1, chapter: 20 },
+
+      { q: "Which shortcut opens the Find and Replace window in Word and browsers?", options: ["Ctrl + H", "Ctrl + J", "Ctrl + M", "Ctrl + U"], ans: 0, chapter: 13 },
+      { q: "Which paragraph alignment makes both the left and right edges of a block of text line up evenly?", options: ["Left Align", "Center Align", "Justify", "Right Align"], ans: 2, chapter: 13 },
+      { q: "In Microsoft Excel, what do you call a group of cells such as A1:D10?", options: ["A cell range", "A slide master", "A footer", "A macro"], ans: 0, chapter: 14 },
+      { q: "Which Excel function finds the smallest number in a selected group of cells?", options: ["=MAX()", "=MIN()", "=SUM()", "=IF()"], ans: 1, chapter: 14 },
+      { q: "Which Excel shortcut automatically inserts a SUM formula for nearby numbers?", options: ["Alt + =", "Ctrl + Z", "Ctrl + L", "F1"], ans: 0, chapter: 14 },
+      { q: "In Microsoft Excel, what does =IF(B2>=70,\"Pass\",\"Review\") do?", options: ["Deletes cell B2", "Checks if B2 is 70 or more and displays Pass or Review", "Changes text color to gold", "Sorts column B"], ans: 1, chapter: 14 },
+      { q: "Which PowerPoint shortcut starts a slideshow from the currently selected slide?", options: ["F5", "Shift + F5", "Ctrl + N", "Ctrl + X"], ans: 1, chapter: 15 },
+      { q: "During a PowerPoint slideshow, which key immediately ends the presentation?", options: ["Tab", "Esc", "Caps Lock", "Ctrl + P"], ans: 1, chapter: 15 },
+      { q: "In Microsoft Access, which object is designed for entering or viewing one record on a clean screen?", options: ["Form", "Transition", "Margin", "Slide"], ans: 0, chapter: 16 },
+      { q: "In Microsoft Access, which object lets you search, filter, and pull specific matching records?", options: ["Query", "Font", "Chart", "Header"], ans: 0, chapter: 16 },
+      { q: "Which file extension is commonly associated with Microsoft Publisher files?", options: [".pub", ".xlsx", ".mp3", ".exe"], ans: 0, chapter: 17 },
+      { q: "What is 'white space' in page design and layout?", options: ["Blank paper left over after printing", "Open, uncluttered breathing room that helps text and visuals stand out", "A white font color", "A spreadsheet error"], ans: 1, chapter: 17 },
+      { q: "Which feature in Microsoft Outlook helps you schedule meetings, classes, and reminders?", options: ["Calendar", "Task Manager", "Calculator", "Snipping Tool"], ans: 0, chapter: 18 },
+      { q: "When sending a professional email in Outlook, why is a clear Subject line important?", options: ["It speeds up internet cables", "It tells the reader what the message is about right away", "It encrypts the hard drive", "It compresses images"], ans: 1, chapter: 18 },
+      { q: "Which software category includes operating systems and device drivers?", options: ["System software", "Presentation software", "Spreadsheet software", "Media players"], ans: 0, chapter: 19 },
+      { q: "Which software category includes apps like Word, Excel, browsers, and educational games?", options: ["Application software", "Firmware", "Motherboard", "Power supply"], ans: 0, chapter: 19 },
+      { q: "Which storage unit is larger than a Megabyte (MB) and smaller than a Terabyte (TB)?", options: ["Bit", "Byte", "Gigabyte (GB)", "Nibble"], ans: 2, chapter: 6 },
+      { q: "Which computer generation introduced Microprocessors (VLSI) from 1971 to 1980?", options: ["1st Generation", "2nd Generation", "4th Generation", "5th Generation"], ans: 2, chapter: 3 },
+      { q: "Which computer generation began in 1946 and used glass vacuum tubes?", options: ["1st Generation (1946–1959)", "2nd Generation (1959–1965)", "3rd Generation (1965–1971)", "4th Generation (1971–1980)"], ans: 0, chapter: 3 },
+      { q: "Which habit helps protect your files if your device is lost, stolen, or damaged?", options: ["Saving only in one unnamed folder", "Backing up important files to cloud storage or a backup drive", "Turning off screen lock", "Using the same simple password everywhere"], ans: 1, chapter: 11 }
     ];
 
     /* ==================== 5. APP STATE & PERSISTENCE ==================== */
-    let state = JSON.parse(localStorage.getItem("zoogo_compustep_state") || "null") || {
+    let state = JSON.parse(localStorage.getItem("zoogo_compustep_full_state") || "null") || {
       xp: 0,
       curChapIdx: 0,
       curPageIdx: 0,
       bookmarks: [],
-      fontSize: 16.5,
-      joins: []
+      fontSize: 16.5
     };
 
     function saveState() {
-      localStorage.setItem("zoogo_compustep_state", JSON.stringify(state));
+      localStorage.setItem("zoogo_compustep_full_state", JSON.stringify(state));
       document.getElementById("xp-badge").textContent = `⭐ ${state.xp} XP`;
       const ch = TEXTBOOK[state.curChapIdx] || TEXTBOOK[0];
       document.getElementById("resume-title").textContent = `📖 Continue Chapter ${ch.id} — Page ${state.curPageIdx + 1}`;
@@ -1345,14 +1698,12 @@
       saveState();
     }
 
-    /* Splash Screen Dismiss */
     window.addEventListener("load", () => {
       setTimeout(() => {
         document.getElementById("intro-splash").classList.add("hidden");
       }, 1650);
     });
 
-    /* Navigation Tabs */
     function switchTab(tabName) {
       stopReadAloud();
       document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
@@ -1379,6 +1730,11 @@
           </div>
         </div>
       `).join("");
+
+      const sel = document.getElementById("quick-chapter-select");
+      if (sel) {
+        sel.innerHTML = TEXTBOOK.map((ch, idx) => `<option value="${idx}">Ch. ${ch.id}: ${ch.title.split(":")[1]?.trim() || ch.title}</option>`).join("");
+      }
     }
 
     function searchBook(query) {
@@ -1391,7 +1747,8 @@
       const matches = [];
       TEXTBOOK.forEach((ch, cIdx) => {
         ch.pages.forEach((pg, pIdx) => {
-          const blob = (ch.title + " " + pg.title + " " + pg.paragraphs.join(" ") + " " + pg.takeaway).toLowerCase();
+          const labText = pg.lab ? (pg.lab.title + " " + pg.lab.steps.join(" ")) : "";
+          const blob = (ch.title + " " + pg.title + " " + pg.paragraphs.join(" ") + " " + labText + " " + pg.takeaway).toLowerCase();
           if (blob.includes(q)) {
             matches.push({ cIdx, pIdx, chTitle: ch.title, pgTitle: pg.title });
           }
@@ -1421,6 +1778,9 @@
       state.curChapIdx = cIdx;
       state.curPageIdx = pIdx;
       saveState();
+
+      const sel = document.getElementById("quick-chapter-select");
+      if (sel) sel.value = String(cIdx);
 
       document.getElementById("toc-container").style.display = "none";
       document.getElementById("reader-container").style.display = "block";
@@ -1455,6 +1815,16 @@
         `;
       }
 
+      let labHtml = "";
+      if (pg.lab) {
+        labHtml = `
+          <div class="lab-box">
+            <h3>${pg.lab.title}</h3>
+            <ol>${pg.lab.steps.map(st => `<li>${st}</li>`).join("")}</ol>
+          </div>
+        `;
+      }
+
       let kbHtml = "";
       if (pg.interactiveKeyboard) {
         const sampleKeys = [
@@ -1463,21 +1833,23 @@
           { k: "Caps Lock", d: "Locks alphabet keys into UPPERCASE letters." },
           { k: "Shift", d: "Capitalizes single letters or accesses top symbols (!@#$)." },
           { k: "Ctrl", d: "Modifier key used with letters for shortcuts (Ctrl+C, Ctrl+S)." },
+          { k: "Win", d: "Windows key used for system shortcuts (Win+D, Win+L, Win+E)." },
           { k: "Alt", d: "Activates menu shortcuts and switches apps with Alt+Tab." },
           { k: "Enter", d: "Executes commands or starts a new paragraph." },
           { k: "Backspace", d: "Erases the character immediately to the left of the cursor." },
           { k: "Delete", d: "Erases the character to the right or deletes selected files." },
           { k: "F1", d: "Opens built-in Help in almost every program." },
           { k: "F2", d: "Renames a selected file or edits an Excel cell." },
-          { k: "F5", d: "Refreshes web pages or starts a PowerPoint slideshow." }
+          { k: "F5", d: "Refreshes web pages or starts a PowerPoint slideshow." },
+          { k: "F11", d: "Toggles full-screen mode in browsers and File Explorer." }
         ];
         kbHtml = `
           <div style="background:#FAF7F0; border:1.5px solid #D4AF37; border-radius:14px; padding:14px; margin:14px 0; font-family:sans-serif;">
-            <strong style="font-size:13px; color:#8A6508;">🎹 Interactive Key Explorer — Tap Any Key:</strong>
+            <strong style="font-size:13.5px; color:#8A6508;">🎹 Interactive Key Explorer — Tap Any Key:</strong>
             <div class="kb-grid">
               ${sampleKeys.map(item => `<button class="keycap" onclick="inspectKey('${item.k}', '${item.d}')">${item.k}</button>`).join("")}
             </div>
-            <p id="key-inspector-out" style="margin:12px 0 0; font-size:13.5px; font-weight:700; color:#1A1A1A;">
+            <p id="key-inspector-out" style="margin:12px 0 0; font-size:14px; font-weight:700; color:#1A1A1A;">
               Tap any gold-trimmed key above to see what it does!
             </p>
           </div>
@@ -1485,13 +1857,14 @@
       }
 
       document.getElementById("book-page-content").innerHTML = `
-        <div class="page-kicker">Chapter ${ch.id} • Page ${state.curPageIdx + 1} of ${ch.pages.length}</div>
+        <div class="page-kicker">Chapter ${ch.id} of ${TEXTBOOK.length} • Page ${state.curPageIdx + 1} of ${ch.pages.length}</div>
         <h2>${pg.title}</h2>
         <p style="font-family:sans-serif; font-size:12px; color:#8A6508; font-weight:700; margin-bottom:16px;">
           ZOOGO COMPUSTEP Digital Textbook • Written by MARCUS KONTEH
         </p>
         ${pg.paragraphs.map(p => `<p>${p}</p>`).join("")}
         ${tableHtml}
+        ${labHtml}
         ${kbHtml}
         <div class="takeaway-box">${pg.takeaway}</div>
       `;
@@ -1499,11 +1872,11 @@
       const isFirst = state.curChapIdx === 0 && state.curPageIdx === 0;
       const isLast = state.curChapIdx === TEXTBOOK.length - 1 && state.curPageIdx === ch.pages.length - 1;
       document.getElementById("prev-page-btn").disabled = isFirst;
-      document.getElementById("next-page-btn").textContent = isLast ? "Take Final Exam 🎓" : "Next Page →";
+      document.getElementById("next-page-btn").textContent = isLast ? "Take 60-Q Exam 🎓" : "Next Page →";
     }
 
     function inspectKey(k, desc) {
-      document.getElementById("key-inspector-out").innerHTML = `<span class="kbd-badge">${k}</span> — ${desc}`;
+      document.getElementById("key-inspector-out").innerHTML = `<span class="kbd-badge">${k}</span> &nbsp;${desc}`;
       awardXP(2);
     }
 
@@ -1536,6 +1909,8 @@
       state.curChapIdx = nextC;
       state.curPageIdx = nextP;
       saveState();
+      const sel = document.getElementById("quick-chapter-select");
+      if (sel) sel.value = String(nextC);
       renderBookPage();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1558,56 +1933,131 @@
       renderBookPage();
     }
 
-    /* ==================== 7. SMARTPHONE READ ALOUD (TEXT-TO-SPEECH) ==================== */
+    /* ==================== 7. CHUNKED READ ALOUD (TEXT-TO-SPEECH) ==================== */
     let speechRate = 1.0;
     let isSpeaking = false;
+    let speechQueue = [];
+    let speechVoiceIndex = 0;
 
-    function toggleReadAloud() {
-      if (!("speechSynthesis" in window)) {
-        alert("Your browser does not support built-in Read Aloud speech.");
+    function getAvailableVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      return window.speechSynthesis.getVoices() || [];
+    }
+
+    function cycleSpeechVoice() {
+      const voices = getAvailableVoices();
+      const statusEl = document.getElementById("tts-status");
+      if (!voices.length) {
+        statusEl.textContent = "Using your browser's default system voice.";
         return;
       }
-      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+      speechVoiceIndex = (speechVoiceIndex + 1) % voices.length;
+      const chosen = voices[speechVoiceIndex];
+      statusEl.textContent = `Voice selected: ${chosen.name} (${chosen.lang})`;
+      if (isSpeaking) {
+        stopReadAloud();
+        toggleReadAloud();
+      }
+    }
+
+    function speakNextChunk() {
+      if (!isSpeaking || !speechQueue.length) {
+        isSpeaking = false;
+        const playBtn = document.getElementById("tts-play-btn");
+        if (playBtn) {
+          playBtn.textContent = "▶ Listen";
+          playBtn.classList.remove("speaking");
+        }
+        const statusEl = document.getElementById("tts-status");
+        if (statusEl) statusEl.textContent = "Finished reading this page.";
+        return;
+      }
+
+      const chunk = speechQueue.shift();
+      const utter = new SpeechSynthesisUtterance(chunk);
+      utter.rate = speechRate;
+
+      const voices = getAvailableVoices();
+      if (voices.length) {
+        utter.voice = voices[speechVoiceIndex % voices.length];
+      }
+
+      utter.onend = () => {
+        if (isSpeaking) setTimeout(speakNextChunk, 60);
+      };
+      utter.onerror = (ev) => {
+        if (ev.error === "interrupted" || ev.error === "canceled") return;
+        isSpeaking = false;
+        const playBtn = document.getElementById("tts-play-btn");
+        if (playBtn) {
+          playBtn.textContent = "▶ Listen";
+          playBtn.classList.remove("speaking");
+        }
+        const statusEl = document.getElementById("tts-status");
+        if (statusEl) {
+          statusEl.textContent = "Speech paused or blocked. Check media volume and tap Listen again.";
+        }
+      };
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        isSpeaking = false;
+        document.getElementById("tts-status").textContent = "Could not start speech on this browser.";
+      }
+    }
+
+    function toggleReadAloud() {
+      const statusEl = document.getElementById("tts-status");
+      if (!("speechSynthesis" in window)) {
+        statusEl.textContent = "This browser does not support Read Aloud. Try Google Chrome.";
+        return;
+      }
+
+      if (isSpeaking && !window.speechSynthesis.paused) {
         window.speechSynthesis.pause();
         document.getElementById("tts-play-btn").textContent = "▶ Resume";
         document.getElementById("tts-play-btn").classList.remove("speaking");
+        statusEl.textContent = "Paused.";
         return;
       }
+
       if (window.speechSynthesis.paused) {
         window.speechSynthesis.resume();
         document.getElementById("tts-play-btn").textContent = "⏸ Pause";
         document.getElementById("tts-play-btn").classList.add("speaking");
+        statusEl.textContent = "Resumed reading aloud...";
         return;
       }
 
       const ch = TEXTBOOK[state.curChapIdx];
       const pg = ch.pages[state.curPageIdx];
-      const fullText = `${pg.title}. ${pg.paragraphs.join(" ")} ${pg.takeaway}`;
+      const plainLab = pg.lab ? (" " + pg.lab.title + ". " + pg.lab.steps.map(s => s.replace(/<[^>]+>/g, "")).join(" ")) : "";
+      const rawText = `${pg.title}. ${pg.paragraphs.join(" ")}${plainLab} ${pg.takeaway}`;
+      const sentences = rawText.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [rawText];
+      speechQueue = sentences.map(s => s.trim()).filter(Boolean);
 
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(fullText);
-      utterance.rate = speechRate;
-      utterance.onend = () => {
-        isSpeaking = false;
-        document.getElementById("tts-play-btn").textContent = "▶ Listen";
-        document.getElementById("tts-play-btn").classList.remove("speaking");
-      };
       isSpeaking = true;
       document.getElementById("tts-play-btn").textContent = "⏸ Pause";
       document.getElementById("tts-play-btn").classList.add("speaking");
-      window.speechSynthesis.speak(utterance);
+      statusEl.textContent = `Reading aloud at ${speechRate}x speed...`;
+      speakNextChunk();
     }
 
     function stopReadAloud() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      speechQueue = [];
       isSpeaking = false;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
       const btn = document.getElementById("tts-play-btn");
       if (btn) {
         btn.textContent = "▶ Listen";
         btn.classList.remove("speaking");
       }
+      const statusEl = document.getElementById("tts-status");
+      if (statusEl) statusEl.textContent = "Stopped.";
     }
 
     function cycleSpeechRate() {
@@ -1621,6 +2071,10 @@
       }
     }
 
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => getAvailableVoices();
+    }
+
     /* ==================== 8. SHORTCUT VAULT & TOUCH DRILL ==================== */
     let activeShortcutCat = "All";
     let drillIndex = 0;
@@ -1632,7 +2086,8 @@
       document.getElementById("shortcut-cats").innerHTML = cats.map(c => `
         <button class="filter-chip ${c === activeShortcutCat ? "active" : ""}" onclick="setShortcutCat('${c}')">${c}</button>
       `).join("");
-      filterShortcuts("");
+      const currentSearch = document.getElementById("shortcut-search-input")?.value || "";
+      filterShortcuts(currentSearch);
     }
 
     function setShortcutCat(cat) {
@@ -1647,19 +2102,26 @@
         const matchQ = !term || s.keys.toLowerCase().includes(term) || s.desc.toLowerCase().includes(term) || s.cat.toLowerCase().includes(term);
         return matchCat && matchQ;
       });
+      document.getElementById("shortcut-count-badge").textContent = `${filtered.length} of ${SHORTCUTS.length} Shortcuts`;
       document.getElementById("shortcut-list").innerHTML = filtered.map(s => `
-        <div class="shortcut-item" onclick="copyShortcut('${s.keys}')">
-          <div>
-            <div style="font-size:11px; font-weight:800; color:#9A7414;">${s.cat}</div>
-            <div style="font-size:13.5px; color:#1A1A1A;">${s.desc}</div>
+        <div class="shortcut-item" onclick="copyShortcut(this, '${s.keys.replace(/'/g, "\\'")}')">
+          <div class="shortcut-top-row">
+            <span class="kbd-badge">${s.keys}</span>
+            <span style="font-size:11.5px; font-weight:800; color:#9A7414; background:#FAF7F0; padding:3px 9px; border-radius:99px; border:1px solid #E5D4A1;">${s.cat}</span>
           </div>
-          <span class="kbd-badge">${s.keys}</span>
+          <div style="font-size:14.5px; font-weight:600; color:#1A1A1A;">${s.desc}</div>
         </div>
       `).join("");
     }
 
-    function copyShortcut(keys) {
+    function copyShortcut(el, keys) {
       if (navigator.clipboard) navigator.clipboard.writeText(keys).catch(() => {});
+      const badge = el.querySelector(".kbd-badge");
+      if (badge) {
+        const orig = badge.textContent;
+        badge.textContent = "Copied: " + orig;
+        setTimeout(() => { badge.textContent = orig; }, 900);
+      }
     }
 
     function addDrillKey(k) {
@@ -1714,20 +2176,16 @@
       chat.innerHTML += `<div class="msg user">${q}</div>`;
 
       const ql = q.toLowerCase();
-      let reply = "That is a great computer science topic! Check Chapters 1–8 in your ZOOGO COMPUSTEP textbook for the full multi-paragraph lesson, or ask me specifically about RAM vs. ROM, CPU parts, Saganbyte, ENIAC, or Microsoft Office (Word, Excel, PowerPoint, Access, Publisher, Outlook).";
+      let reply = "Great question! Check Chapters 1–20 in your ZOOGO COMPUSTEP textbook for detailed, easy-to-follow lessons and Word/Excel labs, or ask me about RAM vs. ROM, Saganbyte, the 5 generations, or Microsoft Office.";
 
       if (ql.includes("ram") || ql.includes("rom")) {
-        reply = "<strong>RAM vs. ROM:</strong> <strong>RAM</strong> (Random Access Memory) is your computer's temporary, fast workspace—everything open in RAM disappears when power turns off (volatile). <strong>ROM</strong> (Read-Only Memory) is permanent memory built onto the motherboard that stores startup instructions (BIOS/UEFI) so your computer knows how to boot up.";
+        reply = "<strong>RAM vs. ROM:</strong> <strong>RAM</strong> is like your open desk—fast, temporary memory that clears when power turns off. <strong>ROM</strong> is permanent startup memory that helps your device boot up.";
       } else if (ql.includes("saganbyte") || ql.includes("storage") || ql.includes("byte")) {
-        reply = "<strong>Storage Units up to Saganbyte:</strong> 8 Bits = 1 Byte. From there, each step multiplies by 1,024: Kilobyte → Megabyte → Gigabyte → Terabyte → Petabyte → Exabyte → Zettabyte → Yottabyte → Brontobyte → Geopbyte → <strong>Saganbyte</strong> (named after astronomer Carl Sagan to represent astronomical data scale).";
+        reply = "<strong>Storage Units up to Saganbyte:</strong> 8 Bits = 1 Byte, growing through KB, MB, GB, TB, PB, EB, ZB, YB, Brontobyte, and Geopbyte up to <strong>Saganbyte</strong> (named in honor of astronomer Carl Sagan).";
       } else if (ql.includes("generation")) {
-        reply = "<strong>The 5 Generations of Computers:</strong> 1st (1946–1956): Vacuum Tubes; 2nd (1956–1963): Transistors; 3rd (1964–1971): Integrated Circuits (ICs); 4th (1971–Present): Microprocessors (VLSI); 5th (Present & Beyond): ULSI & Artificial Intelligence.";
-      } else if (ql.includes("excel") || ql.includes("formula")) {
-        reply = "<strong>Microsoft Excel Formulas:</strong> Every Excel formula begins with an equals sign (<strong>=</strong>). For example, <code>=SUM(A1:A10)</code> adds values, <code>=AVERAGE(A1:A10)</code> finds the average, and <code>=IF(B2>=70,\"Pass\",\"Retake\")</code> checks exam scores automatically.";
-      } else if (ql.includes("babbage") || ql.includes("lovelace") || ql.includes("eniac")) {
-        reply = "<strong>Computing Pioneers:</strong> <strong>Charles Babbage</strong> designed the Analytical Engine and is the Father of the Computer. <strong>Ada Lovelace</strong> wrote the first machine algorithm in 1843 (first programmer). <strong>ENIAC</strong> (1945) was the first large-scale electronic general-purpose digital computer.";
-      } else if (ql.includes("marcus") || ql.includes("zoogo")) {
-        reply = "<strong>ZOOGO COMPUSTEP</strong> was written, designed, and created exclusively by <strong>MARCUS KONTEH</strong> to help students master computer science and Microsoft Office on phones and Chromebooks worldwide!";
+        reply = "<strong>The 5 Generations of Computers:</strong> 1st Gen: <strong>1946–1959</strong> (Vacuum Tubes); 2nd Gen: <strong>1959–1965</strong> (Transistors); 3rd Gen: <strong>1965–1971</strong> (Integrated Circuits); 4th Gen: <strong>1971–1980</strong> (Microprocessors / VLSI); 5th Gen: <strong>1980 to present date</strong> (ULSI, modern systems & AI).";
+      } else if (ql.includes("microsoft") || ql.includes("office") || ql.includes("excel") || ql.includes("word")) {
+        reply = "<strong>Microsoft Office Suite:</strong> <strong>Word</strong> (.docx) for documents; <strong>Excel</strong> (.xlsx) for spreadsheets & formulas starting with <code>=</code>; <strong>PowerPoint</strong> (.pptx) for slides; <strong>Access</strong> (.accdb) for databases; <strong>Publisher</strong> (.pub) for flyers & layouts; <strong>Outlook</strong> for email & calendar; <strong>OneNote</strong> for digital notebooks.";
       }
 
       chat.innerHTML += `<div class="msg ai"><strong>Zoogo AI Tutor:</strong> ${reply}</div>`;
@@ -1735,10 +2193,23 @@
       awardXP(5);
     }
 
-    /* ==================== 10. CERTIFICATION EXAM & WEAK-TOPIC REVIEW ==================== */
+    /* ==================== 10. 60-QUESTION CERTIFICATION EXAM ==================== */
     let selectedAnswers = {};
 
+    function shuffleExamQuestions() {
+      selectedAnswers = {};
+      for (let i = EXAM_QUESTIONS.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [EXAM_QUESTIONS[i], EXAM_QUESTIONS[j]] = [EXAM_QUESTIONS[j], EXAM_QUESTIONS[i]];
+      }
+      document.getElementById("exam-result-area").innerHTML = "";
+      renderExam();
+    }
+
     function renderExam() {
+      const answeredCount = Object.keys(selectedAnswers).length;
+      document.getElementById("exam-progress-pill").textContent = `${answeredCount} / ${EXAM_QUESTIONS.length} Answered`;
+
       const area = document.getElementById("exam-area");
       area.innerHTML = EXAM_QUESTIONS.map((item, qIdx) => `
         <div style="margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #EFE6CE;">
@@ -1749,7 +2220,7 @@
             </button>
           `).join("")}
         </div>
-      `).join("") + `<button class="btn-primary" style="width:100%;" onclick="gradeExam()">Submit Exam &amp; Check Score 🎓</button>`;
+      `).join("") + `<button class="btn-primary" style="width:100%;" onclick="gradeExam()">Submit 60-Question Exam &amp; Check Score 🎓</button>`;
     }
 
     function selectExamOption(qIdx, oIdx) {
@@ -1778,9 +2249,9 @@
       if (missedChapters.size > 0) {
         weakReviewHtml = `
           <div style="background:#FAF7F0; border:1.5px solid #D4AF37; border-radius:12px; padding:12px; margin-top:12px; text-align:left;">
-            <strong style="font-size:13px; color:#8A6508;">📚 Smart Study Guide — Chapters to Review:</strong>
+            <strong style="font-size:13px; color:#8A6508;">📚 Chapters to Review:</strong>
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
-              ${[...missedChapters].map(chNum => `
+              ${[...missedChapters].sort((a,b)=>a-b).map(chNum => `
                 <button class="filter-chip active" onclick="switchTab('textbook'); openChapter(${chNum - 1}, 0)">
                   Review Chapter ${chNum} →
                 </button>
@@ -1791,7 +2262,7 @@
       }
 
       if (pct >= 70) {
-        awardXP(100);
+        awardXP(250);
         resArea.innerHTML = `
           <div class="certificate-frame">
             <div style="font-size:12px; font-weight:800; letter-spacing:2px; color:#9A7414;">OFFICIAL CERTIFICATE OF MASTERY</div>
@@ -1801,7 +2272,7 @@
               ${studentName}
             </h3>
             <p style="margin:10px auto; max-width:460px; font-size:13.5px; color:#1A1A1A;">
-              has successfully completed the 8-Chapter Computer Science &amp; Microsoft Office Curriculum with a passing score of <strong>${pct}% (${correct}/${EXAM_QUESTIONS.length})</strong>.
+              has successfully passed the 60-Question Computer Science &amp; Microsoft Office Certification Exam with a score of <strong>${pct}% (${correct}/${EXAM_QUESTIONS.length})</strong>.
             </p>
             <div style="display:flex; justify-content:space-between; margin-top:18px; padding-top:12px; border-top:1px solid #E5D4A1; font-size:12px;">
               <div><strong>Date:</strong> ${today}</div>
@@ -1815,37 +2286,17 @@
         resArea.innerHTML = `
           <div class="gold-card" style="margin-top:14px; border-color:#D4AF37;">
             <h3 style="margin:0 0 6px; color:#8A6508;">Score: ${pct}% (${correct}/${EXAM_QUESTIONS.length})</h3>
-            <p style="margin:0; font-size:14px;">You need at least <strong>70%</strong> to unlock your official certificate. Tap any chapter below to review and try again!</p>
+            <p style="margin:0; font-size:14px;">You need at least <strong>70% (42 out of 60)</strong> to unlock your official certificate. Tap any chapter below to review and try again!</p>
             ${weakReviewHtml}
           </div>
         `;
       }
+      resArea.scrollIntoView({ behavior: "smooth" });
     }
 
-    function logStudentJoin() {
-      const inp = document.getElementById("join-name-input");
-      const name = inp.value.trim();
-      if (!name) return;
-      state.joins.unshift({ name, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
-      inp.value = "";
-      awardXP(20);
-      renderJoins();
-    }
-
-    function renderJoins() {
-      const box = document.getElementById("student-log-list");
-      if (!state.joins.length) {
-        box.textContent = "No check-ins recorded on this device yet—be the first!";
-        return;
-      }
-      box.innerHTML = state.joins.slice(0, 8).map(j => `<div>✅ <strong>${j.name}</strong> checked in at ${j.time}</div>`).join("");
-    }
-
-    /* Initialize App */
     renderChapters();
     renderShortcuts();
     renderExam();
-    renderJoins();
     saveState();
   </script>
 </body>
