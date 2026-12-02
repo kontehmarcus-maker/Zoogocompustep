@@ -1031,7 +1031,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = 'zoogo-compustep-full-v1';
+          const CACHE_NAME = 'zoogo-compustep-full-v2';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -1933,27 +1933,45 @@
       renderBookPage();
     }
 
-    /* ==================== 7. CHUNKED READ ALOUD (TEXT-TO-SPEECH) ==================== */
+    /* ==================== 7. SYNCHRONOUS READ ALOUD ENGINE (CHROMEBOOK & MOBILE) ==================== */
     let speechRate = 1.0;
     let isSpeaking = false;
     let speechQueue = [];
-    let speechVoiceIndex = 0;
+    let speechVoiceIndex = -1;
+    let cachedVoices = [];
 
-    function getAvailableVoices() {
+    function loadVoices() {
       if (!("speechSynthesis" in window)) return [];
-      return window.speechSynthesis.getVoices() || [];
+      const list = window.speechSynthesis.getVoices() || [];
+      if (list.length) cachedVoices = list;
+      return cachedVoices;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickBestVoice(voices) {
+      if (!voices.length) return null;
+      if (speechVoiceIndex >= 0) {
+        return voices[speechVoiceIndex % voices.length];
+      }
+      return voices.find(v => v.localService && /en/i.test(v.lang))
+          || voices.find(v => /en/i.test(v.lang))
+          || voices[0];
     }
 
     function cycleSpeechVoice() {
-      const voices = getAvailableVoices();
+      const voices = loadVoices();
       const statusEl = document.getElementById("tts-status");
       if (!voices.length) {
-        statusEl.textContent = "Using your browser's default system voice.";
+        statusEl.textContent = "Using default system voice.";
         return;
       }
       speechVoiceIndex = (speechVoiceIndex + 1) % voices.length;
       const chosen = voices[speechVoiceIndex];
-      statusEl.textContent = `Voice selected: ${chosen.name} (${chosen.lang})`;
+      statusEl.textContent = `Voice: ${chosen.name} (${chosen.lang})`;
       if (isSpeaking) {
         stopReadAloud();
         toggleReadAloud();
@@ -1963,6 +1981,7 @@
     function speakNextChunk() {
       if (!isSpeaking || !speechQueue.length) {
         isSpeaking = false;
+        window._activeUtterance = null;
         const playBtn = document.getElementById("tts-play-btn");
         if (playBtn) {
           playBtn.textContent = "▶ Listen";
@@ -1976,27 +1995,30 @@
       const chunk = speechQueue.shift();
       const utter = new SpeechSynthesisUtterance(chunk);
       utter.rate = speechRate;
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
 
-      const voices = getAvailableVoices();
-      if (voices.length) {
-        utter.voice = voices[speechVoiceIndex % voices.length];
+      const selectedVoice = pickBestVoice(loadVoices());
+      if (selectedVoice) {
+        utter.voice = selectedVoice;
       }
 
+      window._activeUtterance = utter;
+
       utter.onend = () => {
-        if (isSpeaking) setTimeout(speakNextChunk, 60);
+        if (isSpeaking) speakNextChunk();
       };
       utter.onerror = (ev) => {
         if (ev.error === "interrupted" || ev.error === "canceled") return;
         isSpeaking = false;
+        window._activeUtterance = null;
         const playBtn = document.getElementById("tts-play-btn");
         if (playBtn) {
           playBtn.textContent = "▶ Listen";
           playBtn.classList.remove("speaking");
         }
         const statusEl = document.getElementById("tts-status");
-        if (statusEl) {
-          statusEl.textContent = "Speech paused or blocked. Check media volume and tap Listen again.";
-        }
+        if (statusEl) statusEl.textContent = `Audio blocked (${ev.error}). Tap Listen again.`;
       };
 
       try {
@@ -2010,7 +2032,7 @@
     function toggleReadAloud() {
       const statusEl = document.getElementById("tts-status");
       if (!("speechSynthesis" in window)) {
-        statusEl.textContent = "This browser does not support Read Aloud. Try Google Chrome.";
+        statusEl.textContent = "This browser does not support Read Aloud. Open in Chrome.";
         return;
       }
 
@@ -2037,17 +2059,23 @@
       const sentences = rawText.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [rawText];
       speechQueue = sentences.map(s => s.trim()).filter(Boolean);
 
-      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
+
       isSpeaking = true;
       document.getElementById("tts-play-btn").textContent = "⏸ Pause";
       document.getElementById("tts-play-btn").classList.add("speaking");
       statusEl.textContent = `Reading aloud at ${speechRate}x speed...`;
+
+      // Speak synchronously directly inside the user click handler
       speakNextChunk();
     }
 
     function stopReadAloud() {
       speechQueue = [];
       isSpeaking = false;
+      window._activeUtterance = null;
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
@@ -2069,10 +2097,6 @@
         stopReadAloud();
         toggleReadAloud();
       }
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => getAvailableVoices();
     }
 
     /* ==================== 8. SHORTCUT VAULT & TOUCH DRILL ==================== */
